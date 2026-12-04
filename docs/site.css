@@ -131,10 +131,9 @@ body {
 .search-btn { padding-inline: 0.85rem 0.45rem; color: var(--muted-foreground); }
 .theme-btn .icon,
 .menu-btn { display: none; }
-.theme-btn:not([data-voodoo-theme-mode]) .i-system,
-.theme-btn[data-voodoo-theme-mode='system'] .i-system,
-.theme-btn[data-voodoo-theme-mode='light'] .i-sun,
-.theme-btn[data-voodoo-theme-mode='dark'] .i-moon { display: block; }
+.theme-btn:not([data-voodoo-theme]) .i-sun,
+.theme-btn[data-voodoo-theme='light'] .i-sun,
+.theme-btn[data-voodoo-theme='dark'] .i-moon { display: block; }
 
 @media (max-width: 960px) {
   .menu-btn { display: inline-flex; }

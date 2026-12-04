@@ -113,7 +113,7 @@
           <button type="button" class="tool search-btn" @click="openSearch()" aria-haspopup="dialog" aria-controls="search">
             <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg><span class="search-label">Search</span><kbd class="kbd kbd-xs">Ctrl K</kbd>
           </button>
-          <button type="button" class="tool theme-btn" v-theme-toggle.cycle aria-label="Theme: system. Change theme">
+          <button type="button" class="tool theme-btn" v-theme-toggle aria-label="Switch between light and dark theme">
             <svg class="icon i-system" aria-hidden="true"><use href="assets/icons.svg#i-system"/></svg><svg class="icon i-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg><svg class="icon i-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
           </button>
           <button type="button" class="tool menu-btn" aria-controls="site-nav" aria-expanded="false" :aria-expanded="menu ? 'true' : 'false'" @click="menu = !menu">

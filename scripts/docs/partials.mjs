@@ -88,7 +88,7 @@ export function header(_args, page) {
           <button type="button" class="tool search-btn" @click="openSearch()" aria-haspopup="dialog" aria-controls="search">
             ${icon('search')}<span class="search-label">Search</span><kbd class="kbd kbd-xs">Ctrl K</kbd>
           </button>
-          <button type="button" class="tool theme-btn" v-theme-toggle.cycle aria-label="Theme: system. Change theme">
+          <button type="button" class="tool theme-btn" v-theme-toggle aria-label="Switch between light and dark theme">
             ${icon('system', 'icon i-system')}${icon('sun', 'icon i-sun')}${icon('moon', 'icon i-moon')}
           </button>
           <button type="button" class="tool menu-btn" aria-controls="site-nav" aria-expanded="false" :aria-expanded="menu ? 'true' : 'false'" @click="menu = !menu">
