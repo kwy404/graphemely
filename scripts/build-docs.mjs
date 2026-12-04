@@ -15,7 +15,7 @@
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build, transform } from 'esbuild';
-import { buildSite } from '../site/build.mjs';
+import { assetVersion, buildSite } from '../site/build.mjs';
 import { writeSeasonArt } from './docs/seasons-art.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -54,7 +54,15 @@ const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
 
 // 3. Hand written assets.
 cpSync(new URL('site/client/style.css', root), new URL('style.css', docs));
-cpSync(new URL('site/client/site.js', root), new URL('site.js', docs));
+{
+  // site.js imports the library and the linter with the same ?v= as the pages.
+  const v = assetVersion();
+  const js = readFileSync(new URL('site/client/site.js', root), 'utf8')
+    .replace("from './graphemely.js'", `from './graphemely.js?v=${v}'`)
+    .replace("import('./lint.js')", `import('./lint.js?v=${v}')`);
+  if (!js.includes(`graphemely.js?v=${v}`) || !js.includes(`lint.js?v=${v}`)) throw new Error('site.js imports changed: update scripts/build-docs.mjs');
+  writeFileSync(new URL('site.js', docs), js);
+}
 
 // 4. Pages.
 const pages = await buildSite();

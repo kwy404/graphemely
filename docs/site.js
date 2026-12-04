@@ -10,7 +10,7 @@
 // Page wiring (copy buttons, command palette, special dates) comes after.
 // Every visible string comes from the JSON block #gx-i18n the build writes in
 // the page language, so nothing here is English only.
-import * as lib from './graphemely.js';
+import * as lib from './graphemely.js?v=28552f256f';
 
 const T = (() => {
   try {
@@ -879,7 +879,7 @@ if (V && T) {
   if (document.querySelector('[v-component="gx-lab"]')) defineLab();
   if (document.querySelector('[v-component="gx-lint"]')) {
     // lint.js bundles acorn and the real ESLint rules (run `npm run docs:build`).
-    const linter = await import('./lint.js');
+    const linter = await import('./lint.js?v=28552f256f');
     defineLint(linter);
   }
   V.start();

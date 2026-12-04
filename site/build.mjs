@@ -3,7 +3,8 @@
 // guides, FAQ), the four guides, the 404 page, the old redirect pages,
 // sitemap and robots. Strings come from site/i18n/<lang>.json and the guide
 // text from site/guides/<lang>.mjs. Called by scripts/build-docs.mjs.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createCssVariablesTheme, createHighlighter } from 'shiki';
@@ -192,7 +193,7 @@ function head({ lang, t, slug, title, description, jsonld, type, base, alt = tru
 <meta name="color-scheme" content="light dark">
 ${THEME_BOOT}
 ${slug === 'index.html' && lang === 'en' ? LANG_BOOT : ''}
-<script src="${base}seasons.js"></script>
+<script src="${base}seasons.js?v=${assetVersion()}"></script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
@@ -218,13 +219,13 @@ ${alternates}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="${base}fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${base}fonts/fonts.css">
+<link rel="stylesheet" href="${base}fonts/fonts.css?v=${assetVersion()}">
 <link rel="stylesheet" href="${MONSOON_CSS}">
-<link rel="stylesheet" href="${base}style.css">
-<link rel="stylesheet" href="${base}seasons.css">
+<link rel="stylesheet" href="${base}style.css?v=${assetVersion()}">
+<link rel="stylesheet" href="${base}seasons.css?v=${assetVersion()}">
 <script src="${MONSOON_JS}" defer></script>
 <script src="${VOODOO}" data-manual defer></script>
-<script type="module" src="${base}site.js"></script>
+<script type="module" src="${base}site.js?v=${assetVersion()}"></script>
 <script type="application/json" id="gx-i18n">${JSON.stringify(i18n).replaceAll('<', '\\u003c')}</script>
 <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 2)}
@@ -893,6 +894,19 @@ ${alt(slug)}
 ${urls.join('\n')}
 </urlset>
 `;
+}
+
+// ------------------------------------------------------------ asset version
+// Pages ask for site.js, style.css and the rest with ?v=<hash of their
+// sources>, so a browser never mixes a cached old script with a new page.
+const ASSET_SOURCES = ['site/client/site.js', 'site/client/style.css', 'docs/graphemely.js', 'docs/lint.js', 'docs/seasons.js', 'docs/seasons.css', 'docs/fonts/fonts.css'];
+export function assetVersion() {
+  const h = createHash('sha256');
+  for (const rel of ASSET_SOURCES) {
+    const file = join(root, rel);
+    if (existsSync(file)) h.update(readFileSync(file));
+  }
+  return h.digest('hex').slice(0, 10);
 }
 
 // ------------------------------------------------------------ build
