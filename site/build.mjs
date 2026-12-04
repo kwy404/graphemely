@@ -460,12 +460,12 @@ async function problem(t) {
   // The comments show the results, so the reader sees the break without running anything.
   const nativeCode = `const family = '\\u{1F468}\\u{200D}\\u{1F469}\\u{200D}\\u{1F467}';
 family.length;                  // 8
-('Hi' + family + '!').slice(0, 3); // 'Hi\\uD83D', half an emoji
-'cafe\\u{301}'.split('');          // 5 pieces, the accent is alone`;
+('Hi' + family + '!').slice(0, 3); // 'Hi\\uD83D', ${t('problem.cHalf')}
+'cafe\\u{301}'.split('');          // ${t('problem.cFive')}`;
   const mineCode = `import { length, slice, graphemes } from '@kwy404/graphemely';
 length(family);                 // 1
 slice('Hi' + family + '!', 0, 3);  // 'Hi' + family
-graphemes('cafe\\u{301}');         // 4 pieces, the accent stays`;
+graphemes('cafe\\u{301}');         // ${t('problem.cFour')}`;
   const L = { label: t('problem.figLabel'), one: t('problem.figOne'), cpA: t('problem.figCpA'), cpB: t('problem.figCpB'), cluster: t('problem.figCluster') };
   return `<section class="gx-section gx-piece" aria-labelledby="problem">
     ${pin()}

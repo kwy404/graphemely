@@ -136,7 +136,10 @@
     "figCpA": "LATIN SMALL E",
     "figCpB": "COMBINING ACUTE",
     "figCluster": "ONE CLUSTER",
-    "figCaption": "One character on screen, two code points in memory: e and a combining acute accent, stitched into one grapheme cluster."
+    "figCaption": "One character on screen, two code points in memory: e and a combining acute accent, stitched into one grapheme cluster.",
+    "cHalf": "half an emoji",
+    "cFive": "5 pieces, the accent is alone",
+    "cFour": "4 pieces, the accent stays"
   },
   "lab": {
     "kicker": "The Text Lab",

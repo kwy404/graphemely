@@ -136,7 +136,10 @@
     "figCpA": "LATIN SMALL E",
     "figCpB": "COMBINING ACUTE",
     "figCluster": "UN CLÚSTER",
-    "figCaption": "Un carácter en pantalla, dos code points en memoria: e y un acento agudo combinante, cosidos en un solo clúster de grafemas."
+    "figCaption": "Un carácter en pantalla, dos code points en memoria: e y un acento agudo combinante, cosidos en un solo clúster de grafemas.",
+    "cHalf": "medio emoji",
+    "cFive": "5 trozos, el acento queda solo",
+    "cFour": "4 trozos, el acento se queda"
   },
   "lab": {
     "kicker": "El Laboratorio de Texto",
