@@ -25,11 +25,16 @@ All of them run in CI on every pull request.
 
 ## Docs site
 
-The site in `docs/` is plain HTML styled with Monsoon. Shared parts (header, footer, install tabs, the guide rail, the inline drawings from `docs/assets/art/`), the search index, the ESLint demo bundle and the highlighted code are generated in place:
+The site in `docs/` is generated. The source lives in `site/`: page text in `site/i18n/<lang>.json` and `site/guides/<lang>.mjs` (English, Portuguese, Spanish and Japanese), markup in `site/build.mjs`, drawings in `site/art.mjs`, styles in `site/client/style.css` and behavior in `site/client/site.js`. See `site/DESIGN.md` for the design.
 
 ```sh
-npm run docs:build  # library build, then scripts/build-docs.mjs and scripts/highlight-docs.mjs
+npm run docs:build  # library build, then scripts/build-docs.mjs writes docs/
+npm run check:i18n  # every translation must match English: keys, placeholders, guide code
+npm run docs:fonts  # after changing Japanese text, to subset the Japanese display font
+npm run docs:social # rewrite the social image templates and render docs/og.png
 ```
+
+A new string goes into all four language files in the same change. The check fails otherwise.
 
 ## Guidelines
 

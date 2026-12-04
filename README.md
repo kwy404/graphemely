@@ -1,5 +1,5 @@
 <p align="center">
-  <b>English</b> | <a href="https://github.com/kwy404/graphemely/blob/main/i18n/README.pt-BR.md">Português (Brasil)</a>
+  <b>English</b> | <a href="https://github.com/kwy404/graphemely/blob/main/i18n/README.pt-BR.md">Português (Brasil)</a> | <a href="https://github.com/kwy404/graphemely/blob/main/i18n/README.es.md">Español</a> | <a href="https://github.com/kwy404/graphemely/blob/main/i18n/README.ja.md">日本語</a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@ JavaScript strings count UTF-16 code units, so an emoji can have a length of 2, 
 It is small (about 2 kB gzipped), has no dependencies and ships ESM, CommonJS and TypeScript types. Paste your own text into the [live demo](https://kwy404.github.io/graphemely/) to see the difference.
 
 ```js
-import { length, slice, truncate, measure } from '@kwy404/graphemely';
+import { length, slice, truncate, truncateBytes, measure } from '@kwy404/graphemely';
 
 const family = '\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}'; // man, woman and girl joined by zero width joiners
 const str = 'Hi' + family + '!';
@@ -35,6 +35,7 @@ length(str);          // 4, what a person sees
 str.slice(0, 3);      // 'Hi\uD83D', half an emoji
 slice(str, 0, 3);     // 'Hi' + family
 truncate(str, 3);     // 'Hi\u{2026}'
+truncateBytes(str, 8); // 'Hi\u{2026}', cut to 8 UTF-8 bytes, never inside a character
 measure(str);         // { graphemes: 4, codePoints: 8, codeUnits: 11, bytes: 21 }
 ```
 
@@ -61,6 +62,7 @@ Every function counts in grapheme clusters, as defined by [Unicode UAX #29](http
 | `at(str, index)` | `string \| undefined` | `str.at`, `str[i]` |
 | `splitAt(str, index)` | `[string, string]` | two slices |
 | `truncate(str, maxLength, options?)` | `string` | `str.slice(0, n) + '...'` |
+| `truncateBytes(str, maxBytes, options?)` | `string` | cutting an encoded buffer by hand |
 | `reverse(str)` | `string` | `str.split('').reverse().join('')` |
 | `padStart(str, length, pad?)`, `padEnd(...)` | `string` | `str.padStart`, `str.padEnd` |
 | `wrap(str, width, { hard }?)` | `string[]` | hand written word wrap |
@@ -81,6 +83,16 @@ truncate('Hello world', 8);                                       // 'Hello w\u{
 truncate('Hello world', 8, { wordBoundary: true });               // 'Hello\u{2026}'
 truncate('Hello world', 8, { ellipsis: '...' });                  // 'Hello...'
 truncate('vacation-photo-0042.jpeg', 15, { position: 'middle' }); // 'vacatio\u{2026}42.jpeg'
+```
+
+### truncateBytes
+
+`truncateBytes(str, maxBytes, options)` is `truncate` for limits in UTF-8 bytes, such as database columns, HTTP headers and push payloads. It keeps the encoded size at or under `maxBytes`, cuts only between graphemes, and counts the ellipsis toward the budget. A lone surrogate counts as 3 bytes, the size of the replacement character it is encoded as. If the ellipsis alone does not fit, the text is cut without it.
+
+```js
+truncateBytes('Hello world', 8);                       // 'Hello\u{2026}', 5 + 3 bytes
+truncateBytes('caf\u{E9} au lait', 7, { ellipsis: '...' }); // 'caf...'
+truncateBytes('Hi ' + family, 10);                     // 'Hi \u{2026}', the family needs 18 bytes
 ```
 
 ### measure
@@ -122,7 +134,11 @@ All three are warnings in `configs.recommended`.
 
 ## Runtime support
 
-graphemely uses `Intl.Segmenter` in Node.js 16 and newer, Chrome and Edge 87+, Safari 14.1+, Firefox 125+, Deno and Bun. Elsewhere it uses a built-in fallback that follows the UAX #29 rules that matter in practice. The fallback skips the rare Prepend rule and the Unicode 15.1 Indic conjunct rule, so a few Devanagari conjuncts may count as two graphemes there. The output is ES2020, and the package is marked `sideEffects: false`, so bundlers keep only what you import. Run `npm run size` for exact numbers.
+graphemely uses `Intl.Segmenter` in Node.js 18 and newer, Chrome and Edge 87+, Safari 14.1+, Firefox 125+, Deno and Bun. Elsewhere it uses a built-in fallback that follows the UAX #29 rules that matter in practice. The fallback skips the rare Prepend rule and the Unicode 15.1 Indic conjunct rule, so a few Devanagari conjuncts may count as two graphemes there. The output is ES2020, and the package is marked `sideEffects: false`, so bundlers keep only what you import. Run `npm run size` for exact numbers.
+
+## Website
+
+The [docs site](https://kwy404.github.io/graphemely/) is available in English, Portuguese, Spanish and Japanese. It runs the real library in your browser: paste text on the cutting table, measure it in the Text Lab, and edit code to see the ESLint rules react. It is built with [Monsoon](https://kwy404.github.io/monsoon/) for the styles, [Voodoo.js](https://kwy404.github.io/Voodoo.js/) for the interactive parts and [glyphfox](https://kwy404.github.io/glyphfox/) for the icons. Run `npm run docs:build` to rebuild it.
 
 ## Contributing
 
