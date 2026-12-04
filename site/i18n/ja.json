@@ -1,0 +1,402 @@
+{
+  "lang": {
+    "html": "ja",
+    "og": "ja_JP",
+    "name": "日本語",
+    "current": "言語: 日本語",
+    "menu": "言語を選ぶ"
+  },
+  "common": {
+    "skip": "本文へ移動",
+    "close": "閉じる",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "copyCode": "コードをコピー",
+    "github": "GitHub",
+    "npm": "npm",
+    "changelog": "変更履歴",
+    "license": "MITライセンス",
+    "contributing": "コントリビュート",
+    "home": "graphemelyのホーム",
+    "mainNav": "サイト",
+    "menuOpen": "メニューを開く",
+    "menuShut": "メニューを閉じる",
+    "minRead": "読了目安 {n}分",
+    "updated": "更新日 {date}",
+    "by": "{name}",
+    "guide": "ガイド {n}",
+    "relatedGuides": "関連ガイド",
+    "tryIt": "テキストラボで自分の文字列を試す",
+    "breadcrumbHome": "ホーム",
+    "onThisPage": "このページの内容"
+  },
+  "nav": {
+    "table": "裁ち台",
+    "lab": "テキストラボ",
+    "linter": "リンター",
+    "api": "API",
+    "guides": "ガイド"
+  },
+  "theme": {
+    "toggle": "ライトテーマとダークテーマを切り替える"
+  },
+  "season": {
+    "chip": "{name}モード",
+    "turnOff": "{name}のテーマをオフにする",
+    "turnOn": "{name}のテーマをオンにする",
+    "names": {
+      "newyear": "お正月",
+      "carnival": "カーニバル",
+      "easter": "イースター",
+      "valentine": "バレンタイン",
+      "junina": "夏至祭",
+      "junina_br": "フェスタ・ジュニーナ",
+      "halloween": "ハロウィン",
+      "christmas": "クリスマス"
+    },
+    "samples": {
+      "newyear": "お正月",
+      "carnival": "カーニバル",
+      "easter": "イースター",
+      "valentine": "ラブ",
+      "junina": "焚き火",
+      "halloween": "ハロウィン",
+      "christmas": "クリスマス"
+    }
+  },
+  "search": {
+    "open": "検索",
+    "dialog": "ドキュメントを検索",
+    "placeholder": "ガイド、関数、セクションを検索",
+    "empty": "一致するものがありません。truncate、length、ESLintを試してみてください。",
+    "closeLabel": "検索を閉じる",
+    "guides": "ガイド",
+    "sections": "ホームページ内",
+    "functions": "関数",
+    "rules": "ESLintルール",
+    "links": "リンク",
+    "move": "で移動",
+    "go": "で開く",
+    "esc": "で閉じる",
+    "repo": "GitHubのソースコード",
+    "npm": "npmのパッケージ",
+    "theme": "ライトテーマとダークテーマを切り替える"
+  },
+  "home": {
+    "title": "graphemely: Unicode対応のJavaScript文字列関数",
+    "description": "見た目の1文字単位でJavaScriptの文字列を数え、切り、省略します。絵文字、国旗、アクセントを壊しません。約2kB、依存なし。",
+    "kicker": "JavaScriptとTypeScriptのためのUnicode対応文字列ライブラリ",
+    "h1": "文字列は縫い目で切る。<em>文字の途中では切らない</em>",
+    "lead": "<strong>graphemely</strong>は書記素クラスタ単位でJavaScriptの文字列を数え、切り、省略します。絵文字も国旗もアクセントも、途中で切れることはありません。約2kB、依存なし。",
+    "readApi": "APIを読む",
+    "installLabel": "インストールコマンド",
+    "sceneLabel": "アトリエにいる猫のジェム。ボディ、糸巻きの棚、ランプ、からまった毛糸玉が見える",
+    "figures": {
+      "size": "gzip後、約",
+      "deps": "依存パッケージ",
+      "fns": "関数",
+      "rules": "ESLintルール"
+    },
+    "gemLine": "見習いのジェムは、2つの文字のあいだの糸だけを切ります。"
+  },
+  "table": {
+    "title": "裁ち台",
+    "label": "貼ってみる",
+    "placeholder": "何でも貼り付けるか入力してください。絵文字もOK",
+    "examples": "例",
+    "family": "家族",
+    "flags": "国旗",
+    "accents": "アクセント",
+    "skin": "肌の色",
+    "tiles": "見えている文字。1文字につき1枚の布",
+    "more": "ほか{n}",
+    "seen": "見えている文字数",
+    "says": ".lengthの答え",
+    "cutAfter": "切る位置",
+    "cutLess": "1文字戻す",
+    "cutMore": "1文字進める",
+    "slider": "切る位置(文字数)",
+    "native": "文字はそのまま",
+    "broken": "文字を壊す",
+    "empty": "まだ何もありません。メッセージや名前、絵文字の列を貼ってみてください。",
+    "agree": "ここでは.lengthは見た目と一致しています。次は絵文字を試してみましょう。",
+    "off": "{total}文字に対してUTF-16が{units}単位。.lengthは{diff}ずれています。",
+    "link": "テキストラボですべてのコードポイントを見る",
+    "torn": "sliceはここで切ってしまう",
+    "piece": "コードポイント{n}個"
+  },
+  "problem": {
+    "kicker": "問題点",
+    "h2": "4行で分かる問題",
+    "dek": "JavaScriptの文字列はUTF-16のコード単位で数えます。絵文字、国旗、アクセントは複数の単位を使うので、標準のメソッドはそれを切り離してしまいます。",
+    "native": "標準のJavaScript",
+    "ours": "graphemely",
+    "figLabel": "書記素の構造。文字eと結合アキュートアクセントの2つのコードポイントが縫い合わされ、1文字になる",
+    "figOne": "書記素1つ",
+    "figCpA": "LATIN SMALL E",
+    "figCpB": "COMBINING ACUTE",
+    "figCluster": "1つのクラスタ",
+    "figCaption": "画面では1文字、メモリ上ではコードポイント2つ。eと結合アキュートアクセントが縫い合わされて、1つの書記素クラスタになります。"
+  },
+  "lab": {
+    "kicker": "テキストラボ",
+    "h2": "1文字ずつ測る",
+    "dek": "文字列を入力するか貼り付けてください。布の1枚が見えている1文字で、中にコードポイントが縫い込まれています。表では標準メソッドとgraphemelyを並べて比べます。",
+    "textLabel": "測るテキスト",
+    "placeholder": "文字列を入力または貼り付け",
+    "presets": "例",
+    "pFamily": "家族",
+    "pFlags": "国旗",
+    "pSkin": "肌の色",
+    "pAccents": "アクセント",
+    "pScripts": "ハングル、タイ文字、デーヴァナーガリー",
+    "pKeycaps": "キーキャップ",
+    "pHearts": "ハート",
+    "pPlain": "ふつうの文字",
+    "maxLabel": "残す文字数",
+    "bytesLabel": "残すバイト数",
+    "less": "減らす",
+    "more": "増やす",
+    "graphemes": "見えている文字数",
+    "codePoints": "コードポイント",
+    "units": "UTF-16単位",
+    "bytes": "UTF-8バイト",
+    "cluster": "1文字ずつ、布ごとに",
+    "tapeLabel": "コードポイント{n}個",
+    "kept": "残る",
+    "cutOff": "切り落とし",
+    "tornBy": "標準のsliceはこれを切ってしまう",
+    "empty": "測るものがまだありません。",
+    "tableLabel": "標準メソッドとgraphemelyの比較",
+    "op": "操作",
+    "meta": "UTF-16 {units}、UTF-8 {bytes}",
+    "nativeCol": "標準",
+    "oursCol": "graphemely",
+    "result": "結果",
+    "verdict": "判定",
+    "ops": {
+      "length": "長さ",
+      "slice": "切り出し",
+      "truncate": "省略",
+      "bytes": "バイトで省略",
+      "reverse": "反転",
+      "last": "最後の文字",
+      "split": "分割"
+    },
+    "notes": {
+      "length": "人が見たとおり",
+      "slice": "文字はそのまま",
+      "truncate": "収まる、文字はそのまま",
+      "bytes": "バイト数に収まる、文字はそのまま",
+      "reverse": "文字はそのまま",
+      "last": "文字全体",
+      "split": "1文字につき1要素"
+    },
+    "v": {
+      "matches": "一致",
+      "units": "コード単位で数える",
+      "whole": "文字はそのまま",
+      "cuts": "文字を壊す",
+      "fits": "収まる",
+      "overcut": "収まっていた文字列を切った",
+      "scrambled": "ばらばら",
+      "half": "文字の半分",
+      "pieces": "{units}個に分割、実際は{total}文字",
+      "badBytes": "壊れた文字で終わる",
+      "bytesOver": "上限を超えている"
+    },
+    "items": "{n}件",
+    "undefined": "undefined",
+    "roles": {
+      "lone": "片割れ",
+      "joiner": "結合子",
+      "variation": "異体字",
+      "skin": "肌の色",
+      "regional": "地域記号",
+      "tag": "タグ",
+      "keycap": "キーキャップ",
+      "mark": "結合記号",
+      "jamo": "字母"
+    }
+  },
+  "how": {
+    "kicker": "縫い目の構造",
+    "h2": "1文字をつなぎとめるもの",
+    "dek": "Unicodeはいくつかの種類の糸で、見えている1文字を作ります。graphemelyはIntl.Segmenterで、ない環境ではUAX #29に基づく内蔵の代替実装で縫い目を見つけ、そこだけで切ります。",
+    "t1": "結合文字",
+    "d1": "基本の文字とアクセント。コードポイントは2つ、文字は1つです。",
+    "t2": "ZWJ(結合子)",
+    "d2": "幅ゼロの結合子でつないだ絵文字が、家族や職業、カップルの1つの絵文字になります。",
+    "t3": "修飾子",
+    "d3": "手に縫い付けた肌の色の見本と、テキスト表示か絵文字表示かを選ぶ異体字セレクタ。",
+    "t4": "国旗とキーキャップ",
+    "d4": "2つの地域記号で国旗、数字とキーキャップでボタンになります。ハングル、タイ文字、デーヴァナーガリーにもそれぞれの縫い目があります。",
+    "note": "文字列は文字のリストではありません。ときどき文字になる、UTF-16コード単位のリストです。",
+    "figs": {
+      "mark": "文字eと結合アクセントが縫い合わされている",
+      "joiner": "3人がつながって1つの家族になる",
+      "modifier": "肌の色の見本が付いたサムズアップ",
+      "flag": "2つの文字でできた国旗"
+    }
+  },
+  "linter": {
+    "kicker": "リンター",
+    "h2": "ESLintプラグインをその場で実行",
+    "dek": "既存のプロジェクトにある安全でない文字列処理を見つけます。下のファイルを編集してみてください。プラグインの3つのルールが1キーごとに動きます。@kwy404/graphemely/eslint-pluginと同じルールのコードです。",
+    "file": "preview.js",
+    "editorLabel": "コードを編集してlintの結果を確認",
+    "problems": "問題",
+    "none": "問題はありません。このファイルの文字列操作はどれも文字を壊しません。",
+    "count": "{n}件の問題",
+    "count1": "1件の問題",
+    "line": "{line}行目、{col}列目",
+    "turnOn": "有効にする",
+    "turnOnDek": "Flat configで、ESLint 8.57以降。推奨設定ではどのルールも警告です。",
+    "parseError": "構文エラー: {detail}",
+    "ruleSplit": "<code>str.split('')</code>を検出します",
+    "ruleReverse": "<code>str.split('').reverse()</code>と<code>[...str].reverse().join('')</code>を検出します",
+    "ruleTruncate": "<code>str.slice(0, n) + '...'</code>を検出します",
+    "messages": {
+      "unsafeSplit": "`.split('')`はUTF-16のコード単位で分割するため、絵文字やアクセント付きの文字を壊します。graphemelyの`graphemes(str)`を使ってください。",
+      "unsafeReverse": "この方法で文字列を反転すると、絵文字、国旗、結合アクセントが壊れます。graphemelyの`reverse(str)`を使ってください。",
+      "preferTruncate": "`.{method}(0, n)`での切り取りはUTF-16のコード単位で数えるため、絵文字を途中で切ることがあります。graphemelyの`truncate(str, n)`を使ってください。"
+    }
+  },
+  "api": {
+    "kicker": "関数一覧",
+    "h2": "API",
+    "dek": "どの関数も書記素クラスタで数え、strが文字列でなければTypeErrorを投げます。例つきの詳しいリファレンスはREADMEにあります。",
+    "fnCol": "関数",
+    "returnsCol": "戻り値",
+    "replacesCol": "置き換え対象",
+    "newTag": "1.2で追加",
+    "readme": "READMEで詳しく見る",
+    "fns": {
+      "graphemes": "str.split('')と[...str]の代わりに。",
+      "length": "str.lengthの代わりに。",
+      "count": "何も隠さないlengthの別名。",
+      "measure": "書記素、コードポイント、UTF-16単位、UTF-8バイトを1回で取得。",
+      "slice": "str.sliceとstr.substringの代わりに。",
+      "at": "str.atとstr[i]の代わりに。",
+      "splitAt": "2回のsliceの代わりに。",
+      "truncate": "str.slice(0, n) + '...'の代わりに。オプション: ellipsis、wordBoundary、position(end、start、middle)。",
+      "truncateBytes": "データベースの列、ヘッダー、ペイロード向けに、UTF-8のバイト数で文字の間だけを切ります。",
+      "reverse": "str.split('').reverse().join('')の代わりに。",
+      "padStart": "str.padStartの代わりに。",
+      "padEnd": "str.padEndの代わりに。",
+      "wrap": "手書きの折り返し処理の代わりに。オプション: hard。",
+      "isWellFormed": "ES2024のメソッドを、どこでも。",
+      "toWellFormed": "ES2024のメソッドを、どこでも。"
+    }
+  },
+  "install": {
+    "kicker": "インストール",
+    "h2": "インストールとインポート",
+    "dek": "ESMとCommonJSに対応し、TypeScriptの型も付属。Node 18以降、主要なモダンブラウザ、Deno、Bunで動きます。",
+    "tabs": "パッケージマネージャー",
+    "terminal": "ターミナル",
+    "importTitle": "インポート",
+    "importDek": "使うものだけをインポートできます。すべてツリーシェイキングに対応しています。",
+    "deno": "Denoではnpm:@kwy404/graphemelyからインポートします。CommonJSではrequireを使います。",
+    "eslintFile": "eslint.config.js"
+  },
+  "guides": {
+    "kicker": "ガイド",
+    "h2": "よくある文字列のバグを直す",
+    "dek": "コピーして使えるコード付きの短いガイドが4本あります。",
+    "read": "ガイドを読む",
+    "guideNo": "ガイド {n}"
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "h2": "よくある質問",
+    "items": [
+      {
+        "q": "書記素クラスタとは何ですか。",
+        "a": "人が見たとおりの1文字を指すUnicodeの用語です。アクセント付きの文字、国旗、肌の色付きの絵文字のように、1つ以上のコードポイントが1つのまとまりとして表示されます。"
+      },
+      {
+        "q": "JavaScriptで絵文字のlengthが2になるのはなぜですか。",
+        "a": "JavaScriptの文字列はUTF-16です。ほとんどの絵文字は基本多言語面の外にあり、2つのコード単位からなるサロゲートペアを使います。.lengthはコード単位を数えます。家族や国旗のような連なりはさらに多くを使います。"
+      },
+      {
+        "q": "graphemelyとIntl.Segmenterの違いは何ですか。",
+        "a": "graphemelyはIntl.Segmenterがあればそれを使い、その上に実際に必要な操作を加えています。length、slice、at、省略記号と単語境界つきのtruncate、reverse、pad、wrapに加えて、Intl.Segmenterがない環境向けのUnicode代替実装もあります。"
+      },
+      {
+        "q": "truncateは省略記号も数えますか。",
+        "a": "はい。truncate(str, 10)は省略記号を含めて最大10文字を返すので、結果は必ず使える幅に収まります。"
+      },
+      {
+        "q": "バイト数で切るにはどうすればよいですか。",
+        "a": "truncateBytes(str, maxBytes)を使います。UTF-8のサイズを上限以下に保ち、文字と文字のあいだだけで切るので、データベースの列やヘッダーに絵文字の半分が渡ることはありません。"
+      },
+      {
+        "q": "TypeScript、CommonJS、Deno、Bunでも使えますか。",
+        "a": "はい。ESMとCommonJSのビルドとTypeScriptの型を同梱し、依存はなく、Node 18以降、主要なモダンブラウザ、Deno、Bunで動きます。"
+      }
+    ]
+  },
+  "closing": {
+    "h2": "すべての文字をそのままに",
+    "text": "graphemelyを入れて、縫い目で切りましょう。ジェムは毛糸遊びに戻れます。",
+    "label": "アトリエにいる猫のジェム。ボディ、糸巻きの棚、ランプ、からまった毛糸玉が見える",
+    "hand": "絵文字の半分はここにありません"
+  },
+  "footer": {
+    "tagline": "人が見る文字の単位で、テキストを数えて切る。",
+    "built": "使用技術",
+    "and": "と",
+    "more": "kwy404のほかのプロジェクト",
+    "project": "プロジェクト",
+    "madeBy": "作者: Alexandre Kohler。MITライセンス。",
+    "links": "リンク"
+  },
+  "projects": {
+    "Monsoon": "ビルド不要、1ファイルのユーティリティファーストCSS。",
+    "Voodoo.js": "HTMLファーストのJavaScriptフレームワーク。",
+    "glyphfox": "キツネサイズの線画アイコンセット。",
+    "breakhound": "テストなしで、あらゆるJavaScriptライブラリのバグを見つける。",
+    "vueleap": "Vue 2からVue 3へ、コマンド1つで移行。",
+    "numberparrot": "各国の表記の数値や金額の文字列を解析する。",
+    "edgegoat": "エッジケースのテスト入力。タイムゾーン、Unicode、NaNなど。",
+    "cookieowl": "トラッカーを本当にブロックする、LGPDとGDPR対応のCookie同意。",
+    "installkite": "どんなサイトもインストール可能でオフライン対応に。",
+    "a11ymedic": "正確な修正方法を示すアクセシビリティチェッカー。",
+    "fontsketch": "手書き文字をブラウザ上でフォントに変換。",
+    "kastor": "ほぼすべてのデータベースに対応するTypeScript ORM。"
+  },
+  "notFound": {
+    "title": "ページが見つかりません: graphemely",
+    "description": "このページはgraphemelyのサイトにありません。ホームページに戻ってください。",
+    "h1": "この糸は違う場所で切られました",
+    "text": "お探しのページはここにありません。ジェムは文字と文字のあいだしか切らないので、リンクが間違っているのかもしれません。",
+    "home": "ホームページに戻る"
+  },
+  "redirect": {
+    "title": "移動しました: graphemely",
+    "text": "このガイドは関数一覧に移動しました。",
+    "link": "関数一覧へ"
+  },
+  "guideFig": {
+    "truncate": {
+      "label": "布をつないだ糸を2つの文字のあいだできれいに切るはさみ。3文字と省略記号が残り、残りは落ちる",
+      "cap": "クラスタのあいだで切る"
+    },
+    "length": {
+      "label": "家族の絵文字をメジャーで3通りに測る。書記素1つ、コードポイント5個、UTF-16コード単位8個",
+      "graphemes": "人が見たとおり",
+      "codePoints": "[...STR].LENGTH",
+      "units": "STR.LENGTH",
+      "note": "家族1組"
+    },
+    "split": {
+      "label": "糸に通したビーズのようなコードポイントが4つのクラスタにまとまる。c、a、f、結合アクセント付きのe",
+      "cap": "GRAPHEMES(STR): 4クラスタ、5コードポイント"
+    },
+    "surrogates": {
+      "label": "UTF-16の2つの半分、上位サロゲートと下位サロゲートに裂けた絵文字と、それを直す置換文字",
+      "cap": "絵文字1つ、半分が2つ"
+    }
+  }
+}

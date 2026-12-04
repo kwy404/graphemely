@@ -53,6 +53,8 @@ export function lint(code) {
         const message = rule.meta.messages[messageId].replace(/\{\{\s*(\w+)\s*\}\}/g, (_, key) => String(data[key]));
         problems.push({
           rule: `graphemely/${name}`,
+          messageId,
+          data,
           url: rule.meta.docs.url,
           severity: 'warning',
           message,

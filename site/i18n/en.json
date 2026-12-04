@@ -1,0 +1,402 @@
+{
+  "lang": {
+    "html": "en",
+    "og": "en_US",
+    "name": "English",
+    "current": "Language: English",
+    "menu": "Choose a language"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyCode": "Copy the code",
+    "github": "GitHub",
+    "npm": "npm",
+    "changelog": "Changelog",
+    "license": "MIT license",
+    "contributing": "Contributing",
+    "home": "graphemely home",
+    "mainNav": "Site",
+    "menuOpen": "Open the menu",
+    "menuShut": "Close the menu",
+    "minRead": "{n} min read",
+    "updated": "Updated {date}",
+    "by": "By {name}",
+    "guide": "Guide {n}",
+    "relatedGuides": "Related guides",
+    "tryIt": "Try your own text in the Text Lab",
+    "breadcrumbHome": "Home",
+    "onThisPage": "On this page"
+  },
+  "nav": {
+    "table": "Cutting table",
+    "lab": "Text Lab",
+    "linter": "Linter",
+    "api": "API",
+    "guides": "Guides"
+  },
+  "theme": {
+    "toggle": "Switch between light and dark theme"
+  },
+  "season": {
+    "chip": "{name} mode",
+    "turnOff": "Turn off the {name} theme",
+    "turnOn": "Turn on the {name} theme",
+    "names": {
+      "newyear": "New Year",
+      "carnival": "Carnival",
+      "easter": "Easter",
+      "valentine": "Valentine's",
+      "junina": "Midsummer",
+      "junina_br": "Festa Junina",
+      "halloween": "Halloween",
+      "christmas": "Christmas"
+    },
+    "samples": {
+      "newyear": "New Year",
+      "carnival": "Carnival",
+      "easter": "Easter",
+      "valentine": "Love",
+      "junina": "Bonfire",
+      "halloween": "Halloween",
+      "christmas": "Christmas"
+    }
+  },
+  "search": {
+    "open": "Search",
+    "dialog": "Search the docs",
+    "placeholder": "Search guides, functions and sections",
+    "empty": "Nothing matches. Try truncate, length or ESLint.",
+    "closeLabel": "Close the search",
+    "guides": "Guides",
+    "sections": "On the home page",
+    "functions": "Functions",
+    "rules": "ESLint rules",
+    "links": "Links",
+    "move": "to move",
+    "go": "to open",
+    "esc": "to close",
+    "repo": "Source code on GitHub",
+    "npm": "Package on npm",
+    "theme": "Switch light and dark theme"
+  },
+  "home": {
+    "title": "graphemely: Unicode safe string functions for JavaScript",
+    "description": "Count, slice and truncate JavaScript strings by visible character, so emoji, flags and accents never break. About 2 kB, zero dependencies.",
+    "kicker": "Unicode safe strings for JavaScript and TypeScript",
+    "h1": "Cut text along the seam, <em>never through a character</em>",
+    "lead": "<strong>graphemely</strong> counts, slices and truncates JavaScript strings by grapheme cluster, so an emoji, a flag or an accent is never cut in half. About 2 kB, no dependencies.",
+    "readApi": "Read the API",
+    "installLabel": "Install command",
+    "sceneLabel": "Gem the cat in her atelier with a dress form, a shelf of spools, a lamp and a tangle of yarn",
+    "figures": {
+      "size": "gzipped, about",
+      "deps": "dependencies",
+      "fns": "functions",
+      "rules": "ESLint rules"
+    },
+    "gemLine": "Gem, our apprentice, only ever cuts the thread between two characters."
+  },
+  "table": {
+    "title": "The cutting table",
+    "label": "Paste and see",
+    "placeholder": "Paste or type anything, emoji welcome",
+    "examples": "Examples",
+    "family": "Family",
+    "flags": "Flags",
+    "accents": "Accents",
+    "skin": "Skin tones",
+    "tiles": "The characters you see, one patch each",
+    "more": "+{n} more",
+    "seen": "characters you see",
+    "says": "what .length says",
+    "cutAfter": "Cut after",
+    "cutLess": "One character less",
+    "cutMore": "One character more",
+    "slider": "Cut position, in characters",
+    "native": "whole characters",
+    "broken": "cuts a character",
+    "empty": "Nothing here yet. Paste a message, a name or a row of emoji.",
+    "agree": "Here .length agrees with your eyes. Now try an emoji.",
+    "off": "{units} UTF-16 units for {total} characters: .length is off by {diff}.",
+    "link": "See every code point in the Text Lab",
+    "torn": "Cut through here by slice",
+    "piece": "{n} code points"
+  },
+  "problem": {
+    "kicker": "The problem",
+    "h2": "The problem in four lines",
+    "dek": "JavaScript strings count UTF-16 code units. Emoji, flags and accents take several, so native methods cut them apart.",
+    "native": "Native JavaScript",
+    "ours": "graphemely",
+    "figLabel": "Anatomy of one grapheme: the letter e and a combining acute accent, two code points stitched into one character",
+    "figOne": "1 grapheme",
+    "figCpA": "LATIN SMALL E",
+    "figCpB": "COMBINING ACUTE",
+    "figCluster": "ONE CLUSTER",
+    "figCaption": "One character on screen, two code points in memory: e and a combining acute accent, stitched into one grapheme cluster."
+  },
+  "lab": {
+    "kicker": "The Text Lab",
+    "h2": "Every character, measured",
+    "dek": "Type or paste text. Each patch is one visible character, with the code points sewn into it. The table compares the native method with graphemely, side by side.",
+    "textLabel": "Text to measure",
+    "placeholder": "Type or paste text",
+    "presets": "Examples",
+    "pFamily": "Family",
+    "pFlags": "Flags",
+    "pSkin": "Skin tones",
+    "pAccents": "Accents",
+    "pScripts": "Hangul, Thai, Devanagari",
+    "pKeycaps": "Keycaps",
+    "pHearts": "Hearts",
+    "pPlain": "Plain text",
+    "maxLabel": "Characters to keep",
+    "bytesLabel": "Bytes to keep",
+    "less": "Less",
+    "more": "More",
+    "graphemes": "characters you see",
+    "codePoints": "code points",
+    "units": "UTF-16 units",
+    "bytes": "UTF-8 bytes",
+    "cluster": "Characters, patch by patch",
+    "tapeLabel": "{n} code points",
+    "kept": "kept",
+    "cutOff": "cut off",
+    "tornBy": "native slice cuts this one",
+    "empty": "Nothing to measure yet.",
+    "tableLabel": "Native methods against graphemely",
+    "op": "Operation",
+    "meta": "UTF-16 {units}, UTF-8 {bytes}",
+    "nativeCol": "Native",
+    "oursCol": "graphemely",
+    "result": "Result",
+    "verdict": "Verdict",
+    "ops": {
+      "length": "Length",
+      "slice": "Slice",
+      "truncate": "Truncate",
+      "bytes": "Truncate to bytes",
+      "reverse": "Reverse",
+      "last": "Last character",
+      "split": "Split"
+    },
+    "notes": {
+      "length": "what people see",
+      "slice": "whole characters",
+      "truncate": "fits, whole characters",
+      "bytes": "fits the byte budget, whole characters",
+      "reverse": "characters intact",
+      "last": "the whole character",
+      "split": "one item per character"
+    },
+    "v": {
+      "matches": "matches",
+      "units": "counts code units",
+      "whole": "whole characters",
+      "cuts": "cuts a character",
+      "fits": "fits",
+      "overcut": "cut text that already fit",
+      "scrambled": "scrambled",
+      "half": "half a character",
+      "pieces": "{units} pieces, {total} characters",
+      "badBytes": "ends with a broken character",
+      "bytesOver": "over the budget"
+    },
+    "items": "{n} items",
+    "undefined": "undefined",
+    "roles": {
+      "lone": "lone half",
+      "joiner": "joiner",
+      "variation": "variation",
+      "skin": "skin tone",
+      "regional": "regional",
+      "tag": "tag",
+      "keycap": "keycap",
+      "mark": "mark",
+      "jamo": "jamo"
+    }
+  },
+  "how": {
+    "kicker": "Anatomy of a seam",
+    "h2": "What holds a character together",
+    "dek": "Unicode builds one visible character from a few kinds of thread. graphemely finds the seams with Intl.Segmenter, or a built-in UAX #29 fallback where it is missing, and cuts only there.",
+    "t1": "Combining marks",
+    "d1": "A base letter plus an accent: two code points, one character.",
+    "t2": "Joiners",
+    "d2": "Emoji linked by a zero width joiner become one family, one profession, one couple.",
+    "t3": "Modifiers",
+    "d3": "A skin tone swatch sewn onto a hand, and the variation selectors that pick text or emoji style.",
+    "t4": "Flags and keycaps",
+    "d4": "Two regional letters make a flag, a digit plus a keycap makes a button, and Hangul, Thai and Devanagari have their own seams.",
+    "note": "A string is not a list of characters. It is a list of UTF-16 code units that sometimes happen to be characters.",
+    "figs": {
+      "mark": "A letter e with a combining accent, stitched together",
+      "joiner": "Three people joined into one family",
+      "modifier": "A thumbs up with a skin tone swatch",
+      "flag": "A flag made of two letters"
+    }
+  },
+  "linter": {
+    "kicker": "The linter",
+    "h2": "ESLint plugin, running live",
+    "dek": "Find unsafe string code in an existing project. Edit the file below: the three rules of the plugin run on every keystroke, the same rule code that ships in @kwy404/graphemely/eslint-plugin.",
+    "file": "preview.js",
+    "editorLabel": "Edit the code to see the lint result",
+    "problems": "Problems",
+    "none": "No problems. Every string operation in this file keeps characters whole.",
+    "count": "{n} problems",
+    "count1": "1 problem",
+    "line": "line {line}, column {col}",
+    "turnOn": "Turn it on",
+    "turnOnDek": "Flat config, ESLint 8.57 or newer. Every rule is a warning in the recommended config.",
+    "parseError": "Parsing error: {detail}",
+    "ruleSplit": "reports <code>str.split('')</code>",
+    "ruleReverse": "reports <code>str.split('').reverse()</code> and <code>[...str].reverse().join('')</code>",
+    "ruleTruncate": "reports <code>str.slice(0, n) + '...'</code>",
+    "messages": {
+      "unsafeSplit": "`.split('')` splits by UTF-16 code unit and breaks emoji and accented letters. Use `graphemes(str)` from graphemely instead.",
+      "unsafeReverse": "Reversing a string this way breaks emoji, flags and combining accents. Use `reverse(str)` from graphemely instead.",
+      "preferTruncate": "Cutting with `.{method}(0, n)` counts UTF-16 code units and can split an emoji in half. Use `truncate(str, n)` from graphemely instead."
+    }
+  },
+  "api": {
+    "kicker": "Index of functions",
+    "h2": "API",
+    "dek": "Every function counts in grapheme clusters and throws a TypeError when str is not a string. Full reference with examples in the README.",
+    "fnCol": "Function",
+    "returnsCol": "Returns",
+    "replacesCol": "Use it instead of",
+    "newTag": "new in 1.2",
+    "readme": "Full reference in the README",
+    "fns": {
+      "graphemes": "Replaces str.split('') and [...str].",
+      "length": "Replaces str.length.",
+      "count": "Alias of length that does not shadow anything.",
+      "measure": "Graphemes, code points, UTF-16 units and UTF-8 bytes in one call.",
+      "slice": "Replaces str.slice and str.substring.",
+      "at": "Replaces str.at and str[i].",
+      "splitAt": "Replaces two slices.",
+      "truncate": "Replaces str.slice(0, n) + '...'. Options: ellipsis, wordBoundary, position (end, start or middle).",
+      "truncateBytes": "Cuts to a UTF-8 byte budget for database columns, headers and payloads, between characters.",
+      "reverse": "Replaces str.split('').reverse().join('').",
+      "padStart": "Replaces str.padStart.",
+      "padEnd": "Replaces str.padEnd.",
+      "wrap": "Replaces hand written word wrap. Option: hard.",
+      "isWellFormed": "The ES2024 method, everywhere.",
+      "toWellFormed": "The ES2024 method, everywhere."
+    }
+  },
+  "install": {
+    "kicker": "Install",
+    "h2": "Install and import",
+    "dek": "ESM and CommonJS, TypeScript types included. Works in Node 18 and newer, every modern browser, Deno and Bun.",
+    "tabs": "Package manager",
+    "terminal": "Terminal",
+    "importTitle": "Import",
+    "importDek": "Import only what you use; everything is tree shakeable.",
+    "deno": "With Deno, import from npm:@kwy404/graphemely. With CommonJS, use require.",
+    "eslintFile": "eslint.config.js"
+  },
+  "guides": {
+    "kicker": "Guides",
+    "h2": "Fix the common string bugs",
+    "dek": "Four short guides, each with code you can copy.",
+    "read": "Read the guide",
+    "guideNo": "Guide No. {n}"
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "h2": "Questions people ask",
+    "items": [
+      {
+        "q": "What is a grapheme cluster?",
+        "a": "The Unicode name for a character as a person sees it: one or more code points shown as a single unit, such as a letter with an accent, a flag or an emoji with a skin tone."
+      },
+      {
+        "q": "Why does an emoji have length 2 in JavaScript?",
+        "a": "JavaScript strings are UTF-16. Most emoji live outside the Basic Multilingual Plane and take a surrogate pair of two code units, and .length counts code units. Sequences such as families and flags take even more."
+      },
+      {
+        "q": "How is graphemely different from Intl.Segmenter?",
+        "a": "graphemely uses Intl.Segmenter when it exists and adds the operations you actually need on top of it: length, slice, at, truncate with ellipsis and word boundaries, reverse, pad and wrap, plus a Unicode fallback for runtimes without it."
+      },
+      {
+        "q": "Does truncate count the ellipsis?",
+        "a": "Yes. truncate(str, 10) returns at most 10 visible characters including the ellipsis, so the result always fits the space you have."
+      },
+      {
+        "q": "How do I cut text to a number of bytes?",
+        "a": "Use truncateBytes(str, maxBytes). It keeps the UTF-8 size under the limit and cuts only between characters, so a database column or a header never receives half an emoji."
+      },
+      {
+        "q": "Does it work with TypeScript, CommonJS, Deno and Bun?",
+        "a": "Yes. The package ships ESM and CommonJS builds with TypeScript types, has zero dependencies and runs in Node 18 and newer, every modern browser, Deno and Bun."
+      }
+    ]
+  },
+  "closing": {
+    "h2": "Keep every character whole",
+    "text": "Install graphemely, cut along the seams, and let Gem go back to her yarn.",
+    "label": "Gem the cat in her atelier with a dress form, a shelf of spools, a lamp and a tangle of yarn",
+    "hand": "no half emoji here"
+  },
+  "footer": {
+    "tagline": "Count and cut text by the characters people see.",
+    "built": "Built with",
+    "and": "and",
+    "more": "More from kwy404",
+    "project": "Project",
+    "madeBy": "Made by Alexandre Kohler, MIT license.",
+    "links": "Links"
+  },
+  "projects": {
+    "Monsoon": "Utility first CSS from one file, no build step.",
+    "Voodoo.js": "The HTML first JavaScript framework.",
+    "glyphfox": "A fox sized set of line icons.",
+    "breakhound": "Find bugs in any JavaScript library, no tests required.",
+    "vueleap": "Migrate Vue 2 to Vue 3 with one command.",
+    "numberparrot": "Parse localized number and currency strings.",
+    "edgegoat": "Edge case test inputs: time zones, unicode, NaN and more.",
+    "cookieowl": "Cookie consent for LGPD and GDPR that really blocks trackers.",
+    "installkite": "Make any website installable and offline capable.",
+    "a11ymedic": "Accessibility checker that gives the exact fix.",
+    "fontsketch": "Turn your handwriting into a font, in your browser.",
+    "kastor": "The TypeScript ORM for almost every database."
+  },
+  "notFound": {
+    "title": "Page not found: graphemely",
+    "description": "This page is not part of the graphemely site. Go back to the home page.",
+    "h1": "This thread was cut in the wrong place",
+    "text": "The page you wanted is not here. Gem only cuts between characters, so the mistake is probably in the link.",
+    "home": "Back to the home page"
+  },
+  "redirect": {
+    "title": "Moved: graphemely",
+    "text": "This guide moved to the function index.",
+    "link": "Go to the function index"
+  },
+  "guideFig": {
+    "truncate": {
+      "label": "Shears cutting a thread of patches cleanly between two characters: three whole characters and an ellipsis stay, the rest falls away",
+      "cap": "CUT BETWEEN CLUSTERS"
+    },
+    "length": {
+      "label": "One family emoji measured three ways with tape: one grapheme, five code points and eight UTF-16 code units",
+      "graphemes": "WHAT PEOPLE SEE",
+      "codePoints": "[...STR].LENGTH",
+      "units": "STR.LENGTH",
+      "note": "one family"
+    },
+    "split": {
+      "label": "Code points threaded like beads on a string, grouped into four clusters: c, a, f and e with its combining accent",
+      "cap": "GRAPHEMES(STR): 4 CLUSTERS, 5 CODE POINTS"
+    },
+    "surrogates": {
+      "label": "An emoji torn into its two UTF-16 halves, a high and a low surrogate, and the replacement character that repairs it",
+      "cap": "ONE EMOJI, TWO HALVES"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@kwy404/graphemely",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Count, slice and truncate JavaScript strings by visible character, so emoji, flags and accents never break.",
   "keywords": [
     "grapheme",
@@ -59,12 +59,13 @@
   },
   "files": [
     "dist",
+    "i18n",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
   ],
   "engines": {
-    "node": ">=16"
+    "node": ">=18"
   },
   "scripts": {
     "build": "node scripts/clean.mjs && tsup",
@@ -75,10 +76,11 @@
     "lint": "eslint .",
     "size": "node scripts/size.mjs",
     "bench": "node scripts/bench.mjs",
-    "docs:copy": "node scripts/copy-docs.mjs",
-    "docs:build": "npm run build && node scripts/copy-docs.mjs && node scripts/build-docs.mjs && node scripts/highlight-docs.mjs",
+    "docs:build": "npm run build && node scripts/build-docs.mjs",
     "prepublishOnly": "npm run build && npm run typecheck && npm test",
-    "docs:highlight": "node scripts/highlight-docs.mjs"
+    "docs:fonts": "node scripts/fonts.mjs",
+    "docs:social": "node scripts/social.mjs && bash scripts/render-images.sh",
+    "check:i18n": "node scripts/check-i18n.mjs"
   },
   "peerDependencies": {
     "eslint": ">=8.57.0"
@@ -90,10 +92,16 @@
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
+    "@fontsource-variable/bodoni-moda": "^5.3.0",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.0",
+    "@fontsource/reenie-beanie": "^5.3.0",
+    "@fontsource/sometype-mono": "^5.3.0",
+    "@fontsource/yuji-syuku": "^5.3.1",
     "@types/node": "^20.19.0",
     "@vitest/coverage-v8": "3.2.7",
     "esbuild": "0.27.7",
     "eslint": "9.39.5",
+    "glyphfox": "^1.4.1",
     "shiki": "3.23.0",
     "tsup": "8.5.1",
     "typescript": "5.9.3",
