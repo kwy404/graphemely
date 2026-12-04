@@ -291,6 +291,7 @@ function keepTail(list: string[], room: number, wordBoundary: boolean): string[]
  * ```
  */
 export function truncate(str: string, maxLength: number, options: TruncateOptions = {}): string {
+  assertString(str, 'str');
   if (!(maxLength >= 0)) {
     throw new RangeError(`graphemely: maxLength must be a non negative number, got ${maxLength}`);
   }
@@ -313,6 +314,76 @@ export function truncate(str: string, maxLength: number, options: TruncateOption
     return head + ellipsis + keepTail(list, room - headRoom, wordBoundary).join('');
   }
   return keepHead(list, room, wordBoundary).join('') + ellipsis;
+}
+
+/** Options for {@link truncateBytes}. */
+export interface TruncateBytesOptions {
+  /**
+   * Text appended when the string is cut. Its bytes count toward `maxBytes`.
+   * @defaultValue `'…'` (a single horizontal ellipsis character, 3 bytes in UTF-8)
+   */
+  ellipsis?: string;
+}
+
+/** UTF-8 size of a piece of text. A lone surrogate counts as the 3 bytes of U+FFFD. */
+function utf8Length(str: string): number {
+  let bytes = 0;
+  for (let i = 0; i < str.length; i++) {
+    const code = str.charCodeAt(i);
+    if (code < 0x80) bytes += 1;
+    else if (code < 0x800) bytes += 2;
+    else if (code >= 0xd800 && code <= 0xdbff && isLowSurrogate(str.charCodeAt(i + 1))) {
+      bytes += 4;
+      i++;
+    } else bytes += 3;
+  }
+  return bytes;
+}
+
+/**
+ * Shortens a string so its UTF-8 encoding is at most `maxBytes`, cutting only
+ * between graphemes. Use it for database columns, HTTP headers, push payloads
+ * and anything else limited in bytes, where cutting by code unit or by raw
+ * byte would leave half an emoji or a detached accent behind.
+ *
+ * The ellipsis counts toward `maxBytes`. If it does not leave room for any
+ * text, the string is cut to fit without an ellipsis. Text that already fits
+ * is returned unchanged.
+ *
+ * @param str - The text to shorten.
+ * @param maxBytes - Maximum UTF-8 size of the result.
+ * @param options - See {@link TruncateBytesOptions}.
+ * @throws RangeError when `maxBytes` is negative or `NaN`.
+ *
+ * @example
+ * ```ts
+ * truncateBytes('Hello world', 8);                         // 'Hello…' (5 + 3 bytes)
+ * truncateBytes('Hi 👨‍👩‍👧', 10); // 'Hi …', the family alone is 18 bytes
+ * truncateBytes('café au lait', 7, { ellipsis: '...' }); // 'caf...'
+ * ```
+ */
+export function truncateBytes(str: string, maxBytes: number, options: TruncateBytesOptions = {}): string {
+  assertString(str, 'str');
+  if (!(maxBytes >= 0)) {
+    throw new RangeError(`graphemely: maxBytes must be a non negative number, got ${maxBytes}`);
+  }
+  const { ellipsis = DEFAULT_ELLIPSIS } = options;
+  assertString(ellipsis, 'ellipsis');
+  const max = Math.floor(maxBytes);
+  // A code unit is at most 3 bytes, so a short string always fits.
+  if (str.length * 3 <= max || utf8Length(str) <= max) return str;
+
+  const tail = utf8Length(ellipsis);
+  const room = tail >= max ? max : max - tail;
+  let used = 0;
+  let kept = '';
+  for (const g of graphemes(str)) {
+    const size = utf8Length(g);
+    if (used + size > room) break;
+    used += size;
+    kept += g;
+  }
+  return tail >= max ? kept : kept + ellipsis;
 }
 
 /**

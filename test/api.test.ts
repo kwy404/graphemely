@@ -13,6 +13,7 @@ import {
   splitAt,
   toWellFormed,
   truncate,
+  truncateBytes,
   wrap,
 } from '../src/index';
 import {
@@ -252,6 +253,73 @@ describe('measure', () => {
 
   it('throws a TypeError for non string input', () => {
     expect(() => measure(null as unknown as string)).toThrow(TypeError);
+  });
+});
+
+describe('truncateBytes', () => {
+  const encoder = new TextEncoder();
+  const bytes = (text: string) => encoder.encode(text).length;
+
+  it('returns text that already fits unchanged', () => {
+    expect(truncateBytes('hello', 5)).toBe('hello');
+    expect(truncateBytes('hello', 100)).toBe('hello');
+    expect(truncateBytes('', 0)).toBe('');
+    expect(truncateBytes(FAMILY, 18)).toBe(FAMILY);
+  });
+
+  it('counts the ellipsis toward the limit', () => {
+    expect(truncateBytes('Hello world', 8)).toBe('Hello…');
+    expect(bytes(truncateBytes('Hello world', 8))).toBe(8);
+    expect(truncateBytes('Hello world', 8, { ellipsis: '...' })).toBe('Hello...');
+    expect(truncateBytes('Hello world', 8, { ellipsis: '' })).toBe('Hello wo');
+  });
+
+  it('never cuts inside a grapheme', () => {
+    expect(truncateBytes(`Hi ${FAMILY}`, 10)).toBe('Hi …');
+    expect(truncateBytes(`Hi ${FAMILY}`, 24)).toBe(`Hi ${FAMILY}`);
+    expect(truncateBytes(`Hi ${FAMILY}!!!!`, 24)).toBe(`Hi ${FAMILY}…`);
+    expect(truncateBytes(`caf${E_ACUTE_NFD}s`, 5, { ellipsis: '' })).toBe('caf');
+    expect(truncateBytes(`a${FLAG_BR}b`, 6, { ellipsis: '' })).toBe('a');
+    expect(truncateBytes(`a${FLAG_BR}b`, 9, { ellipsis: '' })).toBe(`a${FLAG_BR}`);
+  });
+
+  it('cuts without an ellipsis when it leaves no room', () => {
+    expect(truncateBytes('abcdef', 3)).toBe('abc');
+    expect(truncateBytes('abcdef', 2)).toBe('ab');
+    expect(truncateBytes('abcdef', 0)).toBe('');
+    expect(truncateBytes('abcdef', 4, { ellipsis: '....' })).toBe('abcd');
+    expect(truncateBytes(`${GRIN}${GRIN}`, 3)).toBe('');
+  });
+
+  it('always fits and only cuts at grapheme boundaries', () => {
+    const texts = [FAMILY, FLAG_BR, THAI, HANGUL_JAMO, KEYCAP_1, `Hi ${FAMILY}!`, `na${E_ACUTE_NFD}ve ${THUMBS_UP_TONE}`, 'plain ascii text', `x${LONE_HIGH}y`];
+    for (const text of texts) {
+      for (let max = 0; max <= bytes(text) + 2; max++) {
+        for (const ellipsis of ['…', '...', '']) {
+          const out = truncateBytes(text, max, { ellipsis });
+          expect(bytes(out)).toBeLessThanOrEqual(max);
+          const body = ellipsis && out.endsWith(ellipsis) && out !== text ? out.slice(0, -ellipsis.length) : out;
+          if (isWellFormed(text)) {
+            expect(isWellFormed(out)).toBe(true);
+            expect(graphemes(text).join('').startsWith(body)).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
+  it('throws for bad input', () => {
+    expect(() => truncateBytes('a', -1)).toThrow(RangeError);
+    expect(() => truncateBytes('a', NaN)).toThrow(RangeError);
+    expect(() => truncateBytes(5 as unknown as string, 3)).toThrow(TypeError);
+    expect(() => truncateBytes('a', 3, { ellipsis: 1 as unknown as string })).toThrow(TypeError);
+  });
+});
+
+describe('truncate input checks', () => {
+  it('throws a TypeError for non string input', () => {
+    expect(() => truncate(undefined as unknown as string, 3)).toThrow(/str must be a string/);
+    expect(() => truncate(12 as unknown as string, 3)).toThrow(TypeError);
   });
 });
 
