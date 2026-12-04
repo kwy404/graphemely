@@ -4,6 +4,23 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-04
+
+### Added
+
+- `truncateBytes(str, maxBytes, options?)` cuts text to a UTF-8 byte budget, for database columns, HTTP headers and push payloads. It cuts only between graphemes, counts the ellipsis toward the budget and drops the ellipsis when it alone does not fit. A lone surrogate counts as 3 bytes, the size of the replacement character it is encoded as.
+
+### Fixed
+
+- `truncate` now throws a `TypeError` that names the argument when `str` is not a string, like the other functions.
+
+### Changed
+
+- The package needs Node.js 18 or newer. Node 16 reached its end of life in 2023 and is no longer in the test matrix, which now runs Node 18, 20, 22 and 24.
+- The translated READMEs (Portuguese, Spanish and Japanese) live in `i18n/` and ship in the package.
+- Docs site redesigned as a tailor's atelier, in four languages (English, Portuguese, Spanish and Japanese). The cutting table, the Text Lab with a new byte limit row, the live ESLint demo, the function index with search and the four guides are all translated, with real hreflang links, localized structured data and a 404 page in every language. Fonts are self hosted, and the controls are custom components with keyboard support.
+- CI uses `actions/checkout` and `actions/setup-node` v7 and checks that every translation stays in step with English.
+
 ## [1.1.0] - 2026-10-16
 
 ### Added

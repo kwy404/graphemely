@@ -1,69 +1,71 @@
 <!doctype html>
 <html lang="en">
-<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Truncating text | graphemely</title>
-  <meta name="description" content="Shorten a string to a fixed length with an ellipsis, without cutting an emoji or an accent in half.">
-  <link rel="canonical" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#7B6CF6">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="@kwy404/graphemely">
-  <meta property="og:title" content="Truncating text | graphemely">
-  <meta property="og:description" content="Shorten a string to a fixed length with an ellipsis, without cutting an emoji or an accent in half.">
-  <meta property="og:url" content="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html">
-  <meta property="og:image" content="https://kwy404.github.io/graphemely/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Gem the graphemely cat next to the text: truncate, slice and count strings with emoji safely in JavaScript">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Truncating text | graphemely">
-  <meta name="twitter:description" content="Shorten a string to a fixed length with an ellipsis, without cutting an emoji or an accent in half.">
-  <meta name="twitter:image" content="https://kwy404.github.io/graphemely/og.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="seasons.css">
-  <script src="seasons.js"></script>
-  <script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);r.style.colorScheme=t}}catch(e){}})();</script>
-  <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js" data-manual defer></script>
-  <script type="module" src="site.js"></script>
-  <script type="application/ld+json">
+<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)');function t(){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);r.style.colorScheme='only '+t}}catch(e){}})();</script>
+
+<script src="seasons.js"></script>
+<title>Truncate a string in JavaScript without breaking emoji</title>
+<meta name="description" content="Shorten a string to a fixed length with an ellipsis, without cutting an emoji, a flag or an accent in half. Copy and paste code with graphemely.">
+<link rel="canonical" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html">
+<link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/truncate-string-with-emoji.html">
+<link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/truncate-string-with-emoji.html">
+<link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/truncate-string-with-emoji.html">
+<link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html">
+<meta name="author" content="Alexandre Kohler">
+<meta name="theme-color" content="#f4eee2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1630" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="@kwy404/graphemely">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Truncate a string in JavaScript without breaking emoji">
+<meta property="og:description" content="Shorten a string to a fixed length with an ellipsis, without cutting an emoji, a flag or an accent in half. Copy and paste code with graphemely.">
+<meta property="og:url" content="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html">
+<meta property="og:image" content="https://kwy404.github.io/graphemely/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gem the cat in her atelier with a dress form, a shelf of spools, a lamp and a tangle of yarn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Truncate a string in JavaScript without breaking emoji">
+<meta name="twitter:description" content="Shorten a string to a fixed length with an ellipsis, without cutting an emoji, a flag or an accent in half. Copy and paste code with graphemely.">
+<meta name="twitter:image" content="https://kwy404.github.io/graphemely/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seasons.css">
+<script src="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
+<script type="module" src="site.js"></script>
+<script type="application/json" id="gx-i18n">{"common":{"skip":"Skip to content","close":"Close","copy":"Copy","copied":"Copied","copyCode":"Copy the code","github":"GitHub","npm":"npm","changelog":"Changelog","license":"MIT license","contributing":"Contributing","home":"graphemely home","mainNav":"Site","menuOpen":"Open the menu","menuShut":"Close the menu","minRead":"{n} min read","updated":"Updated {date}","by":"By {name}","guide":"Guide {n}","relatedGuides":"Related guides","tryIt":"Try your own text in the Text Lab","breadcrumbHome":"Home","onThisPage":"On this page"},"table":{"title":"The cutting table","label":"Paste and see","placeholder":"Paste or type anything, emoji welcome","examples":"Examples","family":"Family","flags":"Flags","accents":"Accents","skin":"Skin tones","tiles":"The characters you see, one patch each","more":"+{n} more","seen":"characters you see","says":"what .length says","cutAfter":"Cut after","cutLess":"One character less","cutMore":"One character more","slider":"Cut position, in characters","native":"whole characters","broken":"cuts a character","empty":"Nothing here yet. Paste a message, a name or a row of emoji.","agree":"Here .length agrees with your eyes. Now try an emoji.","off":"{units} UTF-16 units for {total} characters: .length is off by {diff}.","link":"See every code point in the Text Lab","torn":"Cut through here by slice","piece":"{n} code points"},"lab":{"kicker":"The Text Lab","h2":"Every character, measured","dek":"Type or paste text. Each patch is one visible character, with the code points sewn into it. The table compares the native method with graphemely, side by side.","textLabel":"Text to measure","placeholder":"Type or paste text","presets":"Examples","pFamily":"Family","pFlags":"Flags","pSkin":"Skin tones","pAccents":"Accents","pScripts":"Hangul, Thai, Devanagari","pKeycaps":"Keycaps","pHearts":"Hearts","pPlain":"Plain text","maxLabel":"Characters to keep","bytesLabel":"Bytes to keep","less":"Less","more":"More","graphemes":"characters you see","codePoints":"code points","units":"UTF-16 units","bytes":"UTF-8 bytes","cluster":"Characters, patch by patch","tapeLabel":"{n} code points","kept":"kept","cutOff":"cut off","tornBy":"native slice cuts this one","empty":"Nothing to measure yet.","tableLabel":"Native methods against graphemely","op":"Operation","meta":"UTF-16 {units}, UTF-8 {bytes}","nativeCol":"Native","oursCol":"graphemely","result":"Result","verdict":"Verdict","ops":{"length":"Length","slice":"Slice","truncate":"Truncate","bytes":"Truncate to bytes","reverse":"Reverse","last":"Last character","split":"Split"},"notes":{"length":"what people see","slice":"whole characters","truncate":"fits, whole characters","bytes":"fits the byte budget, whole characters","reverse":"characters intact","last":"the whole character","split":"one item per character"},"v":{"matches":"matches","units":"counts code units","whole":"whole characters","cuts":"cuts a character","fits":"fits","overcut":"cut text that already fit","scrambled":"scrambled","half":"half a character","pieces":"{units} pieces, {total} characters","badBytes":"ends with a broken character","bytesOver":"over the budget"},"items":"{n} items","undefined":"undefined","roles":{"lone":"lone half","joiner":"joiner","variation":"variation","skin":"skin tone","regional":"regional","tag":"tag","keycap":"keycap","mark":"mark","jamo":"jamo"}},"linter":{"kicker":"The linter","h2":"ESLint plugin, running live","dek":"Find unsafe string code in an existing project. Edit the file below: the three rules of the plugin run on every keystroke, the same rule code that ships in @kwy404/graphemely/eslint-plugin.","file":"preview.js","editorLabel":"Edit the code to see the lint result","problems":"Problems","none":"No problems. Every string operation in this file keeps characters whole.","count":"{n} problems","count1":"1 problem","line":"line {line}, column {col}","turnOn":"Turn it on","turnOnDek":"Flat config, ESLint 8.57 or newer. Every rule is a warning in the recommended config.","parseError":"Parsing error: {detail}","ruleSplit":"reports \u003ccode>str.split('')\u003c/code>","ruleReverse":"reports \u003ccode>str.split('').reverse()\u003c/code> and \u003ccode>[...str].reverse().join('')\u003c/code>","ruleTruncate":"reports \u003ccode>str.slice(0, n) + '...'\u003c/code>","messages":{"unsafeSplit":"`.split('')` splits by UTF-16 code unit and breaks emoji and accented letters. Use `graphemes(str)` from graphemely instead.","unsafeReverse":"Reversing a string this way breaks emoji, flags and combining accents. Use `reverse(str)` from graphemely instead.","preferTruncate":"Cutting with `.{method}(0, n)` counts UTF-16 code units and can split an emoji in half. Use `truncate(str, n)` from graphemely instead."}},"season":{"chip":"{name} mode","turnOff":"Turn off the {name} theme","turnOn":"Turn on the {name} theme","names":{"newyear":"New Year","carnival":"Carnival","easter":"Easter","valentine":"Valentine's","junina":"Midsummer","junina_br":"Festa Junina","halloween":"Halloween","christmas":"Christmas"},"samples":{"newyear":"New Year","carnival":"Carnival","easter":"Easter","valentine":"Love","junina":"Bonfire","halloween":"Halloween","christmas":"Christmas"}}}</script>
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Truncating text",
-      "description": "Shorten a string to a fixed length with an ellipsis, without cutting an emoji or an accent in half.",
-      "url": "https://kwy404.github.io/graphemely/truncate-string-with-emoji.html",
-      "image": "https://kwy404.github.io/graphemely/og.png",
+      "headline": "Truncating text without cutting characters",
+      "description": "Shorten a string to a fixed length with an ellipsis, without cutting an emoji, a flag or an accent in half. Copy and paste code with graphemely.",
       "inLanguage": "en",
-      "datePublished": "2026-10-12",
-      "dateModified": "2026-10-15",
+      "mainEntityOfPage": "https://kwy404.github.io/graphemely/truncate-string-with-emoji.html",
+      "image": "https://kwy404.github.io/graphemely/og.png",
+      "datePublished": "2026-10-13",
+      "dateModified": "2026-12-04",
       "author": {
         "@type": "Person",
         "name": "Alexandre Kohler",
-        "url": "https://github.com/kwy404",
-        "sameAs": [
-          "https://github.com/kwy404",
-          "https://www.linkedin.com/in/alexandre-silva-173687256/"
-        ]
+        "url": "https://github.com/kwy404"
       },
-      "about": [
-        "JavaScript",
-        "Unicode",
-        "Grapheme cluster",
-        "Emoji"
-      ],
-      "proficiencyLevel": "Beginner",
-      "isPartOf": {
-        "@type": "WebSite",
+      "about": {
+        "@type": "SoftwareSourceCode",
         "name": "@kwy404/graphemely",
-        "url": "https://kwy404.github.io/graphemely/"
+        "codeRepository": "https://github.com/kwy404/graphemely"
       }
     },
     {
@@ -72,308 +74,347 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "@kwy404/graphemely",
+          "name": "Home",
           "item": "https://kwy404.github.io/graphemely/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Truncating text",
+          "name": "Truncating text without cutting characters",
           "item": "https://kwy404.github.io/graphemely/truncate-string-with-emoji.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does truncate count the ellipsis in the limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. truncate(str, 10) returns at most 10 visible characters including the ellipsis, so the result always fits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I truncate text for a database column limited in bytes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use truncateBytes(str, maxBytes). It keeps the UTF-8 size under the limit and cuts only between characters."
+          }
         }
       ]
     }
   ]
 }
-  </script>
+</script>
 </head>
-<body class="bg-background text-foreground antialiased">
-  <!-- @header -->
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead" v-data="{ menu: false }" @keydown.esc="menu = false" @keydown.ctrl.k.prevent.window="openSearch()" @keydown.meta.k.prevent.window="openSearch()">
-    <div class="strip">
-      <div class="wrap strip-row">
-        <span class="strip-vol">Vol. 1.1.0</span>
-        <button type="button" class="season-chip" aria-pressed="true" hidden><svg class="icon icon-xs season-chip-icon" aria-hidden="true"><use/></svg><span class="season-chip-name"></span><span class="season-switch" aria-hidden="true"></span></button>
-        <span class="strip-mid">A field guide to Unicode safe strings in JavaScript</span>
-        <a class="strip-npm" href="https://www.npmjs.com/package/@kwy404/graphemely">npm i @kwy404/graphemely</a>
-      </div>
+<body class="gx-body">
+<svg class="gx-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l4 4"/><path d="M7.62 10.09A3.5 3.5 0 0 1 10.09 7.62"/></g></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle class="gf-secondary" cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></g></symbol>
+<symbol id="i-system" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></g></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></g></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></g></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></g></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></g></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect class="gf-secondary" x="2" y="2" width="20" height="20" rx="3" fill="currentColor" stroke="none" opacity="0.3"/><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 7h.01M7 10.5V17"/><path d="M11.5 10.5V17m0-3.75a2.75 2.75 0 0 1 5.5 0V17"/></g></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></g></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></g></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.36 8.85L20 18"/><path d="M8.36 15.15L20 6"/></g></symbol>
+<symbol id="i-tape" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="4"/><circle cx="9" cy="12" r="2.5"/><path d="M16 15h5.5v4H16"/><path d="M18.5 15v1.5"/></g></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3"/><path d="M10 8v4.5"/><path d="M14 8v3"/><path d="M18 8v4.5"/></g></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M12 2l9 5-9 5-9-5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></g></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-2-5-3-9-3v14c4 0 7 1 9 3 2-2 5-3 9-3V4c-4 0-7 1-9 3Z"/><path d="M12 7v14"/><path d="M6.25 9.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 9.5c-.9 0-1.7 .1-2.5 .4"/><path d="M6.25 13.5c.9 0 1.7 .1 2.5 .4"/><path d="M17.75 13.5c-.9 0-1.7 .1-2.5 .4"/></g></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3"/><path d="M12 15h6"/></g></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></g></symbol>
+<symbol id="i-braces" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-1"/></g></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></g></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></g></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V4h14v3"/><path d="M12 4v16"/><path d="M9 20h6"/></g></symbol>
+<symbol id="i-cat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4l4 3h8l4-3v5c1.3 1.5 2 3.2 2 5 0 4.4-4.5 7-10 7S2 18.4 2 14c0-1.8 .7-3.5 2-5Z"/><path d="M8.5 13h.01"/><path d="M15.5 13h.01"/><path d="M12 16.5h.01"/></g></symbol>
+<symbol id="i-cursor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3c1.7 0 3 1.3 3 3v12c0 1.7-1.3 3-3 3"/><path d="M15 3c-1.7 0-3 1.3-3 3"/><path d="M15 21c-1.7 0-3-1.3-3-3"/></g></symbol>
+<symbol id="i-wrap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h15a3 3 0 0 1 0 6h-4"/><path d="M16 16l-2 2 2 2"/><path d="M3 18h7"/></g></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3L8 21"/><path d="M16 3l-2 18"/></g></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l1.5-1v4"/><path d="M4 11a1.5 1.5 0 0 1 3 0c0 1.2-3 1.8-3 3h3"/><path d="M4 17h2.5a1 1 0 0 1 0 2h-1h1a1 1 0 0 1 0 2H4"/><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/></g></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5Q10.96 12.04 18 13Q10.96 13.96 10 21Q9.04 13.96 2 13Q9.04 12.04 10 5Z"/><path d="M19 2Q19.36 4.64 22 5Q19.36 5.36 19 8Q18.64 5.36 16 5Q18.64 4.64 19 2Z"/></g></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M11 13l9-9"/><path d="M14 4h6v6"/></g></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></g></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M12 2.5l9 5-9 5-9-5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M12 2.5l9 5-9 5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></g></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3L15.5 3L20.19 5.56A1 1 0 0 1 20.63 6.84L19.21 10.02A.5 .5 0 0 1 18.53 10.27L17 9.5L17 20A1 1 0 0 1 16 21L8 21A1 1 0 0 1 7 20L7 9.5L5.47 10.27A.5 .5 0 0 1 4.79 10.02L3.37 6.84A1 1 0 0 1 3.81 5.56Z"/><path d="M8.5 3a3.5 3.5 0 0 0 7 0"/></g></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h3.5a2.5 2.5 0 1 1 4 0H16a1 1 0 0 1 1 1v3.5a2.5 2.5 0 1 1 0 4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></g></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M8 9h3"/><path d="M8 13h8"/><path d="M8 17h6"/></g></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 10.23L4.58 13.06A4.5 4.5 0 0 0 10.94 19.42L13.77 16.6"/><path d="M10.23 7.4L13.06 4.58A4.5 4.5 0 0 1 19.42 10.94L16.6 13.77"/><path d="M9.17 14.83L14.83 9.17"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M2 12C4.5 7.33 8 5 12 5s7.5 2.33 10 7c-2.5 4.67-6 7-10 7s-7.5-2.33-10-7Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M2 12C4.5 7.33 8 5 12 5s7.5 2.33 10 7c-2.5 4.67-6 7-10 7s-7.5-2.33-10-7Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6l3 4H6l3-4Z"/><path d="M12 13v8"/></g></symbol>
+</defs></svg>
+<a class="gx-skip" href="#main">Skip to content</a>
+<header class="gx-top" v-data="{ menu: false }" @keydown.esc="menu = false">
+  <div class="gx-top-in">
+    <a class="gx-brand" href="./" aria-label="graphemely home"><span class="gem-art gx-brand-gem" aria-hidden="true"></span><span class="gx-word">graphe<b>mely</b></span></a>
+    <nav class="gx-nav" id="gx-nav" aria-label="Site" :class="{ open: menu }" @click="menu = false"><a href="./#top" class="gx-navlink">Cutting table</a><a href="./#playground" class="gx-navlink">Text Lab</a><a href="./#eslint" class="gx-navlink">Linter</a><a href="./#api" class="gx-navlink">API</a><a href="./#guides" class="gx-navlink">Guides</a><a class="gx-navlink gx-navlink-out" href="https://github.com/kwy404/graphemely">GitHub<svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-out"></use></svg></a></nav>
+    <div class="gx-tools">
+      <button type="button" class="gx-season" aria-pressed="true" hidden><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg><span class="gx-season-name"></span><span class="gx-season-switch" aria-hidden="true"></span></button>
+      <button type="button" class="gx-iconbtn gx-search" data-open-palette aria-haspopup="dialog" aria-controls="palette" aria-label="Search"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><kbd class="gx-kbd">Ctrl K</kbd></button>
+      <div class="gx-lang" v-component="gx-menu">
+    <button type="button" class="gx-iconbtn gx-lang-btn" aria-haspopup="true" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" aria-controls="gx-lang-list" aria-label="Language: English" @click="toggle()" @keydown="btnKeys($event)"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg><span class="gx-lang-code">EN</span></button>
+    <ul id="gx-lang-list" class="gx-menu" role="menu" aria-label="Choose a language" v-cloak v-show="open" @keydown="listKeys($event)"><li role="none"><a role="menuitem" href="truncate-string-with-emoji.html" hreflang="en" lang="en" data-lang="en" aria-current="true"><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span>English</span></a></li><li role="none"><a role="menuitem" href="pt/truncate-string-with-emoji.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="gx-ic gx-ic-s"></span><span>Português</span></a></li><li role="none"><a role="menuitem" href="es/truncate-string-with-emoji.html" hreflang="es" lang="es" data-lang="es"><span class="gx-ic gx-ic-s"></span><span>Español</span></a></li><li role="none"><a role="menuitem" href="ja/truncate-string-with-emoji.html" hreflang="ja" lang="ja" data-lang="ja"><span class="gx-ic gx-ic-s"></span><span>日本語</span></a></li></ul>
+  </div>
+      <button type="button" class="gx-iconbtn gx-theme" v-theme-toggle aria-label="Switch between light and dark theme" title="Switch between light and dark theme"><span class="gx-ti gx-ti-system"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-system"></use></svg></span><span class="gx-ti gx-ti-light"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span><span class="gx-ti gx-ti-dark"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span></button>
+      <button type="button" class="gx-iconbtn gx-burger" aria-controls="gx-nav" :aria-expanded="menu ? 'true' : 'false'" aria-expanded="false" aria-label="Open the menu" :aria-label="menu ? 'Close the menu' : 'Open the menu'" @click="menu = !menu"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
     </div>
-    <div class="bar">
-      <div class="wrap bar-row">
-        <a class="wordmark" href="./" aria-label="graphemely home"><span class="gem-art wordmark-gem" aria-hidden="true"></span><span>graphemely</span></a>
-        <nav class="mast-nav" id="site-nav" aria-label="Site" :class="{ open: menu }" @click="menu = false">
-          <a href="./#playground">Text Lab</a>
-          <a href="./#guides" aria-current="page">Guides</a>
-          <a href="./#api">API</a>
-          <a href="./#eslint">Linter</a>
-          <a href="https://github.com/kwy404/graphemely">GitHub <svg class="icon icon-xs" aria-hidden="true"><use href="assets/icons.svg#i-out"/></svg></a>
-        </nav>
-        <div class="bar-tools">
-          <button type="button" class="tool search-btn" @click="openSearch()" aria-haspopup="dialog" aria-controls="search">
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg><span class="search-label">Search</span><kbd class="kbd kbd-xs">Ctrl K</kbd>
-          </button>
-          <button type="button" class="tool theme-btn" v-theme-toggle aria-label="Switch between light and dark theme">
-            <svg class="icon i-system" aria-hidden="true"><use href="assets/icons.svg#i-system"/></svg><svg class="icon i-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg><svg class="icon i-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
-          </button>
-          <button type="button" class="tool menu-btn" aria-controls="site-nav" aria-expanded="false" :aria-expanded="menu ? 'true' : 'false'" @click="menu = !menu">
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg><span class="sr-only">Menu</span>
-          </button>
-        </div>
-      </div>
-    </div>
-    <dialog id="search" class="modal modal-top search-dialog" aria-label="Search the docs" v-data="{ q: '', at: 0 }" @close="q = ''; at = 0">
-      <div class="command-palette">
-        <label class="command-palette-search"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg>
-          <input class="command-palette-input" id="search-input" type="search" placeholder="Search guides, functions and sections" autocomplete="off" spellcheck="false" aria-label="Search" aria-controls="search-results" v-model="q" @input="at = 0" @keydown.down.prevent="at = Math.min(at + 1, find(q).length - 1)" @keydown.up.prevent="at = Math.max(at - 1, 0)" @keydown.enter.prevent="go(find(q)[at])">
-          <kbd class="kbd kbd-xs">Esc</kbd>
-        </label>
-        <div class="command-palette-list" id="search-results" role="listbox" aria-label="Results">
-          <a class="command-palette-item" v-for="(r, i) in find(q)" :key="r.url" :href="r.url" role="option" :aria-selected="i === at ? 'true' : 'false'" @mouseenter="at = i">
-            <span class="hit-kind" v-text="r.kind"></span><span class="hit-text"><span class="hit-title" v-text="r.title"></span><span class="hit-page" v-text="r.page"></span></span>
-          </a>
-          <p class="command-palette-empty" v-show="!find(q).length">Nothing matches. Try truncate, length or ESLint.</p>
-        </div>
-      </div>
-      <form method="dialog" class="modal-backdrop"><button aria-label="Close search">Close</button></form>
-    </dialog>
-  </header>
-  <!-- /@header -->
-  <main id="main">
-    <div class="wrap article-grid">
-      <aside class="rail" aria-label="Guide navigation">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="./">graphemely</a><span aria-hidden="true">/</span><a href="./#guides">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Truncate</span></nav>
-        <!-- @toc -->
-          <nav class="rail-toc" aria-labelledby="toc-title" v-scrollspy v-scrollspy-class="toc-active" v-scroll-offset="120">
-            <p class="toc-title" id="toc-title">In this guide</p>
-            <ol class="toc">
-            <li><a href="#fix-copy-paste"><span class="toc-n">01</span>The fix, copy and paste</a></li>
-            <li><a href="#why-str-slice-0"><span class="toc-n">02</span>Why str.slice(0, n) + '...' breaks emoji</a></li>
-            <li><a href="#options"><span class="toc-n">03</span>Options</a></li>
-            <li><a href="#without-library"><span class="toc-n">04</span>Without a library</a></li>
-            <li><a href="#install"><span class="toc-n">05</span>Install</a></li>
-            <li><a href="#related"><span class="toc-n">06</span>Related guides</a></li>
-            </ol>
-          </nav>
-          <!-- /@toc -->
-        <!-- @railguides -->
-          <nav class="rail-guides" aria-labelledby="rail-guides-title">
-            <p class="toc-title" id="rail-guides-title">All guides</p>
-            <ol>
-            <li><a href="truncate-string-with-emoji.html" aria-current="page"><span class="toc-n">01</span>Truncate</a></li>
-            <li><a href="string-length-emoji.html"><span class="toc-n">02</span>Length</a></li>
-            <li><a href="split-string-into-characters.html"><span class="toc-n">03</span>Split</a></li>
-            <li><a href="lone-surrogates.html"><span class="toc-n">04</span>Surrogates</a></li>
-            </ol>
-          </nav>
-          <!-- /@railguides -->
-        <div class="rail-cta">
-          <a href="./#playground"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-lab"/></svg>Try your text in the Text Lab</a>
-          <a href="https://github.com/kwy404/graphemely"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-github"/></svg>graphemely on GitHub</a>
-        </div>
-      </aside>
-      <article class="article">
-        <header>
-          <p class="kicker">Guide No. 01 <span aria-hidden="true">/</span> Truncate</p>
-          <h1>Truncating text without cutting characters</h1>
-          <p class="lead dropcap">Use <code>truncate(str, maxLength)</code> from graphemely. It counts grapheme clusters, the characters a person actually sees, so it never cuts an emoji, a flag, a skin tone or an accented letter in half. The ellipsis counts toward the limit, so the result always fits.</p>
-          <p class="byline"><span>By Alexandre Kohler</span><span>Updated 15 October 2026</span><span>3 min read</span></p>
-          <figure class="plate">
-            <!-- @art truncate -->
-<svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" role="img" aria-labelledby="truncate-t">
-  <title id="truncate-t">Scissors cutting a thread of clusters cleanly between two characters: three whole characters and an ellipsis stay, the rest falls away</title>
-  <rect class="a-tile" x="36" y="64" width="56" height="72" rx="6"/>
-  <rect class="a-tile" x="102" y="64" width="56" height="72" rx="6"/>
-  <rect class="a-tile" x="168" y="64" width="56" height="72" rx="6"/>
-  <rect class="a-tile" x="234" y="64" width="56" height="72" rx="6"/>
-  <text class="a-gl" x="53" y="112">T</text><text class="a-gl" x="121" y="112">a</text>
-  <path class="a-ink" transform="translate(196 98) scale(1.0)" d="M0 9C-9 3-13-2-13-7c0-4 3-7 7-7 3 0 5 2 6 4 1-2 3-4 6-4 4 0 7 3 7 7 0 5-4 10-13 16Z"/>
-  <circle class="a-dot" cx="250" cy="104" r="3"/><circle class="a-dot" cx="262" cy="104" r="3"/><circle class="a-dot" cx="274" cy="104" r="3"/>
-  <g class="a-faint" transform="rotate(9 360 110)"><rect class="a-tile" x="334" y="70" width="56" height="72" rx="6"/><path class="a-ink" d="M352 84v40"/><path class="a-ink" d="M352 86c7-4 13 4 21 0s11-2 13 0v17c-2-2-6-4-13 0s-14-4-21 0Z"/></g>
-  <g class="a-faint" transform="rotate(17 434 130)"><rect class="a-tile" x="406" y="92" width="56" height="72" rx="6"/><text class="a-gl" x="428" y="140">!</text></g>
-  <path class="a-thread" d="M20 160H296"/><path class="a-thread a-faint" d="M314 162c20 2 40 10 66 14s50 8 76 18"/>
-  <circle class="a-dot" cx="64" cy="160" r="4.5"/>
-  <circle class="a-dot" cx="130" cy="160" r="4.5"/>
-  <circle class="a-dot" cx="196" cy="160" r="4.5"/>
-  <circle class="a-dot" cx="262" cy="160" r="4.5"/>
-  <path class="a-ink" d="M296 153v14M314 155v14"/>
-  <path class="a-guide" d="M305 46V196"/>
-  <circle class="a-ink" cx="291" cy="13" r="8"/><circle class="a-ink" cx="319" cy="13" r="8"/>
-  <path class="a-ink" d="M296 20 309 58M314 20 301 58"/><circle class="a-vdot" cx="305" cy="33" r="2.2"/>
-  <text class="a-lbl" x="36" y="206">TRUNCATE(STR, 4)</text><text class="a-lbl" x="330" y="30">CUT BETWEEN CLUSTERS</text>
-</svg>
-<!-- /@art -->
-            <figcaption class="figure-note">Plate 1. Scissors cut the thread between two clusters. Three characters and an ellipsis stay, the rest falls away whole.</figcaption>
-          </figure>
-        </header>
-      <h2 id="fix-copy-paste">The fix, copy and paste</h2>
-      <figure class="code editor numbered" data-lang="js">
-<div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-tab"><span class="file-icon file-icon-js" aria-hidden="true"></span>example.js</span><button type="button" class="code-copy" v-copy-from="#code-1" aria-label="Copy example.js">Copy</button></div>
-<pre tabindex="0" class="shiki shiki-themes light-plus dark-plus" style="--shiki-light:#000000;--shiki-dark:#D4D4D4;--shiki-light-bg:#FFFFFF;--shiki-dark-bg:#1E1E1E"><code id="code-1"><span class="line"><span style="--shiki-light:#AF00DB;--shiki-dark:#C586C0">import</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> { </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">truncate</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> } </span><span style="--shiki-light:#AF00DB;--shiki-dark:#C586C0">from</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> '@kwy404/graphemely'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">;</span></span>
+  </div>
+</header>
+<main id="main">
+  <article class="gx-article">
+    <div class="gx-wrap">
+      <nav class="gx-crumbs" aria-label="Home"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">Truncate</span></nav>
+      <header class="gx-article-head">
+        <p class="gx-label gx-sewn">Guide No. 01</p>
+        <h1>Truncating text without cutting characters</h1>
+        <p class="gx-lead">Use <code>truncate(str, maxLength)</code> from graphemely. It counts grapheme clusters, the characters a person actually sees, so it never cuts an emoji, a flag, a skin tone or an accented letter in half. The ellipsis counts toward the limit, so the result always fits.</p>
+        <p class="gx-byline">By Alexandre Kohler <span aria-hidden="true">&middot;</span> <time datetime="2026-12-04">Updated 4 December 2026</time> <span aria-hidden="true">&middot;</span> 3 min read</p>
+      </header>
+      <div class="gx-article-grid">
+        <aside class="gx-rail" aria-label="On this page">
+          <p class="gx-label">On this page</p>
+          <ol><li><a href="#fix">The fix, copy and paste</a></li><li><a href="#why">Why str.slice(0, n) + '...' breaks emoji</a></li><li><a href="#options">Options</a></li><li><a href="#bytes">Truncating to a byte limit</a></li><li><a href="#without">Without a library</a></li></ol>
+        </aside>
+        <div class="gx-prose">
+          <figure class="gx-figure"><svg class="gx-fig" viewBox="0 0 560 240" role="img" aria-label="Shears cutting a thread of patches cleanly between two characters: three whole characters and an ellipsis stay, the rest falls away" xmlns="http://www.w3.org/2000/svg">
+  <path d="M20 124H395" class="a-thread-path a-w2" />
+  <g class="a-patch-g " transform="translate(28 70)">
+    <rect width="78" height="92" rx="5" class="a-patch"/>
+    <rect x="5" y="5" width="68" height="82" rx="3" class="a-seam"/>
+    <text x="39" y="62" class="a-display" text-anchor="middle" font-size="54">T</text>
+  </g><g class="a-patch-g " transform="translate(120 70)">
+    <rect width="78" height="92" rx="5" class="a-patch"/>
+    <rect x="5" y="5" width="68" height="82" rx="3" class="a-seam"/>
+    <text x="39" y="62" class="a-display" text-anchor="middle" font-size="54">a</text>
+  </g><g class="a-patch-g " transform="translate(212 70)">
+    <rect width="78" height="92" rx="5" class="a-patch"/>
+    <rect x="5" y="5" width="68" height="82" rx="3" class="a-seam"/>
+    <g class="a-pict"><circle cx="39" cy="46" r="24" class="a-face"/><circle cx="30.84" cy="42.4" r="2.16" class="a-fill"/><circle cx="47.16" cy="42.4" r="2.16" class="a-fill"/><path d="M28.92 50.8Q39 60.879999999999995 49.08 50.8" class="a-ink"/></g>
+  </g><g class="a-patch-g " transform="translate(304 70)">
+    <rect width="78" height="92" rx="5" class="a-patch a-patch-hot"/>
+    <rect x="5" y="5" width="68" height="82" rx="3" class="a-seam"/>
+    <text x="39" y="68" class="a-display" text-anchor="middle" font-size="54">&#x2026;</text>
+  </g>
+  <path d="M400 40v150" class="a-cut"/>
+  <g transform="translate(400 196) rotate(8)"><g class="a-shears" transform="scale(0.8)"><g transform="rotate(20)">
+      <path d="M0 0 L3.4 -92 L-1 -118 L-5.5 -88 Z" class="a-blade"/>
+      <path d="M0 0 L-8 34" class="a-handle-bar"/>
+      <ellipse cx="-16" cy="52" rx="13" ry="19" transform="rotate(14 -16 52)" class="a-ring"/>
+    </g><g transform="rotate(-20)">
+      <path d="M0 0 L-3.4 -92 L1 -118 L5.5 -88 Z" class="a-blade"/>
+      <path d="M0 0 L8 34" class="a-handle-bar"/>
+      <ellipse cx="16" cy="52" rx="13" ry="19" transform="rotate(-14 16 52)" class="a-ring"/>
+    </g><circle r="4.2" class="a-pivot"/></g></g>
+  <g class="a-fall" transform="translate(430 18) rotate(9 39 46)"><g class="a-patch-g " transform="translate(0 0)">
+    <rect width="78" height="92" rx="5" class="a-patch a-patch-off"/>
+    <rect x="5" y="5" width="68" height="82" rx="3" class="a-seam"/>
+    <g class="a-pict" transform="translate(39 48) scale(1.1)">
+    <circle cx="-11" cy="-8" r="7" class="a-face"/><path d="M-21 14q0-14 10-14t10 14z" class="a-teal"/>
+    <circle cx="11" cy="-8" r="7" class="a-face"/><path d="M1 14q0-14 10-14t10 14z" class="a-red"/>
+    <circle cx="0" cy="2" r="5.5" class="a-face"/><path d="M-8 18q0-11 8-11t8 11z" class="a-tape-fill"/>
+  </g>
+  </g></g>
+  <g class="a-fall" transform="translate(488 100) rotate(-7 39 46)"><g class="a-patch-g " transform="translate(0 0)">
+    <rect width="78" height="92" rx="5" class="a-patch a-patch-off"/>
+    <rect x="5" y="5" width="68" height="82" rx="3" class="a-seam"/>
+    <g class="a-pict" transform="translate(39 48) scale(1.2)"><path d="M-14 -16V18" class="a-ink"/><path d="M-14 -16h30v10h-30zM-14 -6h30v10h-30zM-14 4h30v10h-30z" class="a-flag"/><path d="M-14 -16h30v10h-30z" class="a-teal"/><path d="M-14 4h30v10h-30z" class="a-red"/></g>
+  </g></g>
+  <text x="206" y="204" class="a-code" text-anchor="middle">truncate(str, 4)</text>
+  <text x="206" y="228" class="a-label" text-anchor="middle">CUT BETWEEN CLUSTERS</text></svg><figcaption>Shears cut the thread between two clusters. Three characters and an ellipsis stay, the rest falls away whole.</figcaption></figure>
+          <section class="gx-sec" aria-labelledby="fix"><h2 id="fix">The fix, copy and paste</h2><p>Emoji in the code samples are written as JavaScript escapes, for example <code>\u{1F468}</code> for a man. In your own code you can type the emoji directly.</p>
+<figure class="gx-code" data-lang="js">
+<div class="gx-code-bar"><span class="gx-code-title"><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>truncate.js</span><button type="button" class="gx-copy" data-copy="#code-101" data-label="Copy" data-done="Copied" aria-label="Copy the code: truncate.js">Copy</button></div>
+<pre class="shiki gx" style="background-color:var(--sh-background);color:var(--sh-foreground)" tabindex="0"><code id="code-101"><span class="line"><span style="color:var(--sh-token-keyword)">import</span><span style="color:var(--sh-foreground)"> { truncate } </span><span style="color:var(--sh-token-keyword)">from</span><span style="color:var(--sh-token-string-expression)"> '@kwy404/graphemely'</span><span style="color:var(--sh-foreground)">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">truncate</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'Hello world'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">8</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">);                          </span><span style="--shiki-light:#008000;--shiki-dark:#6A9955">// 'Hello w…'</span></span>
-<span class="line"><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">truncate</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'Hello world'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">8</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, { </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">wordBoundary:</span><span style="--shiki-light:#0000FF;--shiki-dark:#569CD6"> true</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> });  </span><span style="--shiki-light:#008000;--shiki-dark:#6A9955">// 'Hello…'</span></span>
-<span class="line"><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">truncate</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'Hello world'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">8</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, { </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">ellipsis:</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> '...'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> });     </span><span style="--shiki-light:#008000;--shiki-dark:#6A9955">// 'Hello...'</span></span>
+<span class="line"><span style="color:var(--sh-token-function)">truncate</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-string-expression)">'Hello world'</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 8</span><span style="color:var(--sh-foreground)">);                          </span><span style="color:var(--sh-token-comment)">// 'Hello w…'</span></span>
+<span class="line"><span style="color:var(--sh-token-function)">truncate</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-string-expression)">'Hello world'</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 8</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-foreground)"> { wordBoundary</span><span style="color:var(--sh-token-keyword)">:</span><span style="color:var(--sh-token-constant)"> true</span><span style="color:var(--sh-foreground)"> });  </span><span style="color:var(--sh-token-comment)">// 'Hello…'</span></span>
+<span class="line"><span style="color:var(--sh-token-function)">truncate</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-string-expression)">'Hello world'</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 8</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-foreground)"> { ellipsis</span><span style="color:var(--sh-token-keyword)">:</span><span style="color:var(--sh-token-string-expression)"> '...'</span><span style="color:var(--sh-foreground)"> });     </span><span style="color:var(--sh-token-comment)">// 'Hello...'</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#0000FF;--shiki-dark:#569CD6">const</span><span style="--shiki-light:#0070C1;--shiki-dark:#4FC1FF"> str</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> = </span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'Hi'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> + </span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'</span><span style="--shiki-light:#EE0000;--shiki-dark:#D7BA7D">\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> + </span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'!'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">;  </span><span style="--shiki-light:#008000;--shiki-dark:#6A9955">// a family emoji between two words</span></span>
-<span class="line"><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">truncate</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">str</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">3</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">);                                    </span><span style="--shiki-light:#008000;--shiki-dark:#6A9955">// 'Hi…', the family is dropped whole</span></span></code></pre>
-</figure>
-      <p class="aside-note">Emoji in the code samples are written as JavaScript escapes, for example <code>\u{1F468}</code> for a man. In your own code you can type the emoji directly.</p>
-      <h2 id="why-str-slice-0">Why str.slice(0, n) + '...' breaks emoji</h2>
-      <p>JavaScript strings are sequences of UTF-16 <strong>code units</strong>. <code>slice</code>, <code>substring</code> and <code>substr</code> count code units, but most emoji take two code units (a surrogate pair), and many are built from several code points: a family of three is 8 code units, a flag is 4, a thumbs up with a skin tone is 4. Cutting at an arbitrary code unit index lands inside those sequences.</p>
-      <div class="versus">
-        <div>
-          <span class="side-tag bad">Broken: native slice</span>
-<figure class="code editor numbered" data-lang="js" data-bad="3,5">
-<div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-tab"><span class="file-icon file-icon-js" aria-hidden="true"></span>example.js</span><button type="button" class="code-copy" v-copy-from="#code-2" aria-label="Copy example.js">Copy</button></div>
-<pre tabindex="0" class="shiki shiki-themes light-plus dark-plus" style="--shiki-light:#000000;--shiki-dark:#D4D4D4;--shiki-light-bg:#FFFFFF;--shiki-dark-bg:#1E1E1E"><code id="code-2"><span class="line"><span style="--shiki-light:#0000FF;--shiki-dark:#569CD6">const</span><span style="--shiki-light:#0070C1;--shiki-dark:#4FC1FF"> str</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> = </span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'Hi'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> + </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">family</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> + </span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'!'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">;</span></span>
-<span class="line"><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">str</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">slice</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">0</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">3</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">) + </span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'...'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">;</span></span>
-<span class="line mark-bad"><span style="--shiki-light:#008000;--shiki-dark:#6A9955">// 'Hi\uD83D...'  half of an emoji</span></span>
-<span class="line"><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">str</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">slice</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">0</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">5</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">) + </span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'...'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">;</span></span>
-<span class="line mark-bad"><span style="--shiki-light:#008000;--shiki-dark:#6A9955">// 'Hi' + man + ZWJ + '...'  one lonely person</span></span></code></pre>
-</figure>
-        </div>
-        <div>
-          <span class="side-tag">Fixed: graphemely</span>
-<figure class="code editor numbered" data-lang="js" data-ok="4,6">
-<div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-tab"><span class="file-icon file-icon-js" aria-hidden="true"></span>example.js</span><button type="button" class="code-copy" v-copy-from="#code-3" aria-label="Copy example.js">Copy</button></div>
-<pre tabindex="0" class="shiki shiki-themes light-plus dark-plus" style="--shiki-light:#000000;--shiki-dark:#D4D4D4;--shiki-light-bg:#FFFFFF;--shiki-dark-bg:#1E1E1E"><code id="code-3"><span class="line"><span style="--shiki-light:#AF00DB;--shiki-dark:#C586C0">import</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> { </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">truncate</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> } </span><span style="--shiki-light:#AF00DB;--shiki-dark:#C586C0">from</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> '@kwy404/graphemely'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">;</span></span>
+<span class="line"><span style="color:var(--sh-token-keyword)">const</span><span style="color:var(--sh-token-constant)"> str</span><span style="color:var(--sh-token-keyword)"> =</span><span style="color:var(--sh-token-string-expression)"> 'Hi'</span><span style="color:var(--sh-token-keyword)"> +</span><span style="color:var(--sh-token-string-expression)"> '\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}'</span><span style="color:var(--sh-token-keyword)"> +</span><span style="color:var(--sh-token-string-expression)"> '!'</span><span style="color:var(--sh-foreground)">;  </span><span style="color:var(--sh-token-comment)">// a family emoji between two words</span></span>
+<span class="line"><span style="color:var(--sh-token-function)">truncate</span><span style="color:var(--sh-foreground)">(str</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 3</span><span style="color:var(--sh-foreground)">);                                    </span><span style="color:var(--sh-token-comment)">// 'Hi…', the family is dropped whole</span></span></code></pre>
+</figure></section>
+<section class="gx-sec" aria-labelledby="why"><h2 id="why">Why str.slice(0, n) + '...' breaks emoji</h2><p>JavaScript strings are sequences of UTF‑16 code units. <code>slice</code>, <code>substring</code> and <code>substr</code> count code units, but most emoji take two code units (a surrogate pair), and many are built from several code points: a family of three is 8 code units, a flag is 4, a thumbs up with a skin tone is 4. Cutting at the wrong index leaves half an emoji behind.</p>
+<div class="gx-pair">
+<div><p class="gx-pair-tag is-bad">Broken: native slice</p>
+<figure class="gx-code" data-lang="js">
+<div class="gx-code-bar"><span class="gx-code-title"><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>js</span><button type="button" class="gx-copy" data-copy="#code-102" data-label="Copy" data-done="Copied" aria-label="Copy the code: js">Copy</button></div>
+<pre class="shiki gx" style="background-color:var(--sh-background);color:var(--sh-foreground)" tabindex="0"><code id="code-102"><span class="line"><span style="color:var(--sh-token-keyword)">const</span><span style="color:var(--sh-token-constant)"> str</span><span style="color:var(--sh-token-keyword)"> =</span><span style="color:var(--sh-token-string-expression)"> 'Hi'</span><span style="color:var(--sh-token-keyword)"> +</span><span style="color:var(--sh-foreground)"> family </span><span style="color:var(--sh-token-keyword)">+</span><span style="color:var(--sh-token-string-expression)"> '!'</span><span style="color:var(--sh-foreground)">;</span></span>
+<span class="line"><span style="color:var(--sh-token-constant)">str</span><span style="color:var(--sh-token-function)">.slice</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-constant)">0</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 3</span><span style="color:var(--sh-foreground)">) </span><span style="color:var(--sh-token-keyword)">+</span><span style="color:var(--sh-token-string-expression)"> '...'</span><span style="color:var(--sh-foreground)">;</span></span>
+<span class="line mark-bad"><span style="color:var(--sh-token-comment)">// 'Hi\uD83D...'  half of an emoji</span></span>
+<span class="line"><span style="color:var(--sh-token-constant)">str</span><span style="color:var(--sh-token-function)">.slice</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-constant)">0</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 5</span><span style="color:var(--sh-foreground)">) </span><span style="color:var(--sh-token-keyword)">+</span><span style="color:var(--sh-token-string-expression)"> '...'</span><span style="color:var(--sh-foreground)">;</span></span>
+<span class="line mark-bad"><span style="color:var(--sh-token-comment)">// 'Hi' + man + ZWJ + '...'  one lonely person</span></span></code></pre>
+</figure></div>
+<div><p class="gx-pair-tag is-ok">Fixed: graphemely</p>
+<figure class="gx-code" data-lang="js">
+<div class="gx-code-bar"><span class="gx-code-title"><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>js</span><button type="button" class="gx-copy" data-copy="#code-103" data-label="Copy" data-done="Copied" aria-label="Copy the code: js">Copy</button></div>
+<pre class="shiki gx" style="background-color:var(--sh-background);color:var(--sh-foreground)" tabindex="0"><code id="code-103"><span class="line"><span style="color:var(--sh-token-keyword)">import</span><span style="color:var(--sh-foreground)"> { truncate } </span><span style="color:var(--sh-token-keyword)">from</span><span style="color:var(--sh-token-string-expression)"> '@kwy404/graphemely'</span><span style="color:var(--sh-foreground)">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">truncate</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">str</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">3</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">);</span></span>
-<span class="line mark-ok"><span style="--shiki-light:#008000;--shiki-dark:#6A9955">// 'Hi…'</span></span>
-<span class="line"><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">truncate</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">str</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">4</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">);</span></span>
-<span class="line mark-ok"><span style="--shiki-light:#008000;--shiki-dark:#6A9955">// unchanged, it already fits</span></span></code></pre>
+<span class="line"><span style="color:var(--sh-token-function)">truncate</span><span style="color:var(--sh-foreground)">(str</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 3</span><span style="color:var(--sh-foreground)">);</span></span>
+<span class="line mark-ok"><span style="color:var(--sh-token-comment)">// 'Hi…'</span></span>
+<span class="line"><span style="color:var(--sh-token-function)">truncate</span><span style="color:var(--sh-foreground)">(str</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 4</span><span style="color:var(--sh-foreground)">);</span></span>
+<span class="line mark-ok"><span style="color:var(--sh-token-comment)">// unchanged, it already fits</span></span></code></pre>
+</figure></div>
+</div>
+<p>The leftover <code>\uD83D</code> is a lone surrogate. It renders as a replacement box, makes <code>encodeURIComponent</code> throw a <code>URIError</code>, and can be rejected by APIs that validate UTF‑8. See <a href="lone-surrogates.html">lone surrogates</a>.</p></section>
+<section class="gx-sec" aria-labelledby="options"><h2 id="options">Options</h2><table class="gx-table"><thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>ellipsis</code></th><td><code>'…'</code></td><td>Text appended when the string is cut. A single character by default. Counts toward <code>maxLength</code>.</td></tr>
+<tr><th scope="row"><code>wordBoundary</code></th><td><code>false</code></td><td>Cut at the last space that fits instead of in the middle of a word, and drop trailing spaces. Falls back to a hard cut for one very long word.</td></tr>
+<tr><th scope="row"><code>position</code></th><td><code>'end'</code></td><td>Where to cut: <code>'end'</code> keeps the beginning, <code>'start'</code> keeps the end, <code>'middle'</code> keeps both ends, which suits file names and paths.</td></tr>
+</tbody></table>
+<p>If the ellipsis does not leave room for any text, the string is cut to <code>maxLength</code> graphemes without an ellipsis. A negative or <code>NaN</code> limit throws a <code>RangeError</code>.</p></section>
+<section class="gx-sec" aria-labelledby="bytes"><h2 id="bytes">Truncating to a byte limit</h2><p>Some limits are in bytes: a database column, an HTTP header, a push notification payload. Cutting the encoded bytes can leave half a character, and cutting by code unit does not respect the byte size. <code>truncateBytes(str, maxBytes)</code> keeps the UTF‑8 size under the limit and cuts only between characters. The ellipsis counts toward the limit.</p>
+<figure class="gx-code" data-lang="js">
+<div class="gx-code-bar"><span class="gx-code-title"><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>bytes.js</span><button type="button" class="gx-copy" data-copy="#code-104" data-label="Copy" data-done="Copied" aria-label="Copy the code: bytes.js">Copy</button></div>
+<pre class="shiki gx" style="background-color:var(--sh-background);color:var(--sh-foreground)" tabindex="0"><code id="code-104"><span class="line"><span style="color:var(--sh-token-keyword)">import</span><span style="color:var(--sh-foreground)"> { truncateBytes } </span><span style="color:var(--sh-token-keyword)">from</span><span style="color:var(--sh-token-string-expression)"> '@kwy404/graphemely'</span><span style="color:var(--sh-foreground)">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--sh-token-function)">truncateBytes</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-string-expression)">'Hello world'</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 8</span><span style="color:var(--sh-foreground)">);            </span><span style="color:var(--sh-token-comment)">// 'Hello…', 5 + 3 bytes</span></span>
+<span class="line"><span style="color:var(--sh-token-function)">truncateBytes</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-string-expression)">'caf\u{E9} au lait'</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 7</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-foreground)"> { ellipsis</span><span style="color:var(--sh-token-keyword)">:</span><span style="color:var(--sh-token-string-expression)"> '...'</span><span style="color:var(--sh-foreground)"> }); </span><span style="color:var(--sh-token-comment)">// 'caf...'</span></span>
+<span class="line"><span style="color:var(--sh-token-function)">truncateBytes</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-string-expression)">'Hi '</span><span style="color:var(--sh-token-keyword)"> +</span><span style="color:var(--sh-token-string-expression)"> '\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}'</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-token-constant)"> 10</span><span style="color:var(--sh-foreground)">);      </span><span style="color:var(--sh-token-comment)">// 'Hi …', the family needs 18 bytes</span></span></code></pre>
+</figure></section>
+<section class="gx-sec" aria-labelledby="without"><h2 id="without">Without a library</h2><p>Modern runtimes have <code>Intl.Segmenter</code>, which graphemely uses under the hood. The minimal hand written version looks like this:</p>
+<figure class="gx-code" data-lang="js">
+<div class="gx-code-bar"><span class="gx-code-title"><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>plain.js</span><button type="button" class="gx-copy" data-copy="#code-105" data-label="Copy" data-done="Copied" aria-label="Copy the code: plain.js">Copy</button></div>
+<pre class="shiki gx" style="background-color:var(--sh-background);color:var(--sh-foreground)" tabindex="0"><code id="code-105"><span class="line"><span style="color:var(--sh-token-keyword)">function</span><span style="color:var(--sh-token-function)"> truncate</span><span style="color:var(--sh-foreground)">(str</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-foreground)"> max</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-foreground)"> ellipsis </span><span style="color:var(--sh-token-keyword)">=</span><span style="color:var(--sh-token-string-expression)"> '\u{2026}'</span><span style="color:var(--sh-foreground)">) {</span></span>
+<span class="line"><span style="color:var(--sh-token-keyword)">  const</span><span style="color:var(--sh-token-constant)"> segmenter</span><span style="color:var(--sh-token-keyword)"> =</span><span style="color:var(--sh-token-keyword)"> new</span><span style="color:var(--sh-token-constant)"> Intl</span><span style="color:var(--sh-token-function)">.Segmenter</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-constant)">undefined</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-foreground)"> { granularity</span><span style="color:var(--sh-token-keyword)">:</span><span style="color:var(--sh-token-string-expression)"> 'grapheme'</span><span style="color:var(--sh-foreground)"> });</span></span>
+<span class="line"><span style="color:var(--sh-token-keyword)">  const</span><span style="color:var(--sh-token-constant)"> parts</span><span style="color:var(--sh-token-keyword)"> =</span><span style="color:var(--sh-token-constant)"> Array</span><span style="color:var(--sh-token-function)">.from</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-constant)">segmenter</span><span style="color:var(--sh-token-function)">.segment</span><span style="color:var(--sh-foreground)">(str)</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-foreground)"> (s) </span><span style="color:var(--sh-token-keyword)">=></span><span style="color:var(--sh-token-constant)"> s</span><span style="color:var(--sh-foreground)">.segment);</span></span>
+<span class="line"><span style="color:var(--sh-token-keyword)">  if</span><span style="color:var(--sh-foreground)"> (</span><span style="color:var(--sh-token-constant)">parts</span><span style="color:var(--sh-foreground)">.</span><span style="color:var(--sh-token-constant)">length</span><span style="color:var(--sh-token-keyword)"> &#x3C;=</span><span style="color:var(--sh-foreground)"> max) </span><span style="color:var(--sh-token-keyword)">return</span><span style="color:var(--sh-foreground)"> str;</span></span>
+<span class="line"><span style="color:var(--sh-token-keyword)">  return</span><span style="color:var(--sh-token-constant)"> parts</span><span style="color:var(--sh-token-function)">.slice</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-constant)">0</span><span style="color:var(--sh-token-punctuation)">,</span><span style="color:var(--sh-foreground)"> max </span><span style="color:var(--sh-token-keyword)">-</span><span style="color:var(--sh-token-constant)"> 1</span><span style="color:var(--sh-foreground)">)</span><span style="color:var(--sh-token-function)">.join</span><span style="color:var(--sh-foreground)">(</span><span style="color:var(--sh-token-string-expression)">''</span><span style="color:var(--sh-foreground)">) </span><span style="color:var(--sh-token-keyword)">+</span><span style="color:var(--sh-foreground)"> ellipsis;</span></span>
+<span class="line"><span style="color:var(--sh-foreground)">}</span></span></code></pre>
 </figure>
+<p>It works, but it does not handle runtimes without <code>Intl.Segmenter</code>, word boundaries, multi character ellipses, byte limits or invalid input. graphemely does, in about 1.5 kB gzipped when you only import <code>truncate</code>.</p></section>
+          <p class="gx-chalk">The ellipsis counts toward the limit, so the result always fits the space you have.</p>
+          <section class="gx-sec" aria-labelledby="install"><h2 id="install">Install</h2>
+            <div class="gx-tabs" v-component="gx-tabs">
+  <div class="gx-tablist" role="tablist" aria-label="Package manager" @keydown="keys($event)"><button type="button" role="tab" id="gx-t2-0" aria-controls="gx-p2-0" :aria-selected="tab === 0 ? 'true' : 'false'" aria-selected="true" :tabindex="tab === 0 ? 0 : -1" tabindex="0" @click="tab = 0">npm</button><button type="button" role="tab" id="gx-t2-1" aria-controls="gx-p2-1" :aria-selected="tab === 1 ? 'true' : 'false'" aria-selected="false" :tabindex="tab === 1 ? 0 : -1" tabindex="-1" @click="tab = 1">pnpm</button><button type="button" role="tab" id="gx-t2-2" aria-controls="gx-p2-2" :aria-selected="tab === 2 ? 'true' : 'false'" aria-selected="false" :tabindex="tab === 2 ? 0 : -1" tabindex="-1" @click="tab = 2">yarn</button><button type="button" role="tab" id="gx-t2-3" aria-controls="gx-p2-3" :aria-selected="tab === 3 ? 'true' : 'false'" aria-selected="false" :tabindex="tab === 3 ? 0 : -1" tabindex="-1" @click="tab = 3">bun</button></div>
+  <div role="tabpanel" id="gx-p2-0" aria-labelledby="gx-t2-0" v-show="tab === 0"><figure class="gx-code" data-lang="bash">
+<div class="gx-code-bar"><span class="gx-code-title"><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-terminal"></use></svg>Terminal</span><button type="button" class="gx-copy" data-copy="#code-106" data-label="Copy" data-done="Copied" aria-label="Copy the code: Terminal">Copy</button></div>
+<pre class="shiki gx" style="background-color:var(--sh-background);color:var(--sh-foreground)" tabindex="0"><code id="code-106"><span class="line"><span style="color:var(--sh-token-function)">npm</span><span style="color:var(--sh-token-string)"> install</span><span style="color:var(--sh-token-string)"> @kwy404/graphemely</span></span></code></pre>
+</figure></div>
+<div role="tabpanel" id="gx-p2-1" aria-labelledby="gx-t2-1" v-show="tab === 1"><figure class="gx-code" data-lang="bash">
+<div class="gx-code-bar"><span class="gx-code-title"><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-terminal"></use></svg>Terminal</span><button type="button" class="gx-copy" data-copy="#code-107" data-label="Copy" data-done="Copied" aria-label="Copy the code: Terminal">Copy</button></div>
+<pre class="shiki gx" style="background-color:var(--sh-background);color:var(--sh-foreground)" tabindex="0"><code id="code-107"><span class="line"><span style="color:var(--sh-token-function)">pnpm</span><span style="color:var(--sh-token-string)"> add</span><span style="color:var(--sh-token-string)"> @kwy404/graphemely</span></span></code></pre>
+</figure></div>
+<div role="tabpanel" id="gx-p2-2" aria-labelledby="gx-t2-2" v-show="tab === 2"><figure class="gx-code" data-lang="bash">
+<div class="gx-code-bar"><span class="gx-code-title"><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-terminal"></use></svg>Terminal</span><button type="button" class="gx-copy" data-copy="#code-108" data-label="Copy" data-done="Copied" aria-label="Copy the code: Terminal">Copy</button></div>
+<pre class="shiki gx" style="background-color:var(--sh-background);color:var(--sh-foreground)" tabindex="0"><code id="code-108"><span class="line"><span style="color:var(--sh-token-function)">yarn</span><span style="color:var(--sh-token-string)"> add</span><span style="color:var(--sh-token-string)"> @kwy404/graphemely</span></span></code></pre>
+</figure></div>
+<div role="tabpanel" id="gx-p2-3" aria-labelledby="gx-t2-3" v-show="tab === 3"><figure class="gx-code" data-lang="bash">
+<div class="gx-code-bar"><span class="gx-code-title"><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-terminal"></use></svg>Terminal</span><button type="button" class="gx-copy" data-copy="#code-109" data-label="Copy" data-done="Copied" aria-label="Copy the code: Terminal">Copy</button></div>
+<pre class="shiki gx" style="background-color:var(--sh-background);color:var(--sh-foreground)" tabindex="0"><code id="code-109"><span class="line"><span style="color:var(--sh-token-function)">bun</span><span style="color:var(--sh-token-string)"> add</span><span style="color:var(--sh-token-string)"> @kwy404/graphemely</span></span></code></pre>
+</figure></div>
+</div>
+            <p class="gx-small">ESM and CommonJS, TypeScript types included. Works in Node 18 and newer, every modern browser, Deno and Bun. <a href="./#playground">Try your own text in the Text Lab</a>.</p>
+          </section>
         </div>
       </div>
-      <p>The leftover <code>\uD83D</code> is a <a href="lone-surrogates.html">lone surrogate</a>. It renders as a replacement box, makes <code>encodeURIComponent</code> throw a <code>URIError</code>, and can be rejected by APIs that validate UTF-8.</p>
-      <h2 id="options">Options</h2>
-      <div class="table-wrap"><table class="table">
-        <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
-        <tbody>
-          <tr><td><code>ellipsis</code></td><td><code>'…'</code></td><td>Text appended when the string is cut. A single character by default. Counts toward <code>maxLength</code>.</td></tr>
-          <tr><td><code>wordBoundary</code></td><td><code>false</code></td><td>Cut at the last space that fits instead of in the middle of a word, and drop trailing spaces. Falls back to a hard cut for one very long word.</td></tr>
-        </tbody>
-      </table></div>
-      <p>If the ellipsis does not leave room for any text, the string is cut to <code>maxLength</code> graphemes without an ellipsis. A negative or <code>NaN</code> limit throws a <code>RangeError</code>.</p>
-      <h2 id="without-library">Without a library</h2>
-      <p>Modern runtimes have <code>Intl.Segmenter</code>, which graphemely uses under the hood. The minimal hand written version looks like this:</p>
-<figure class="code editor numbered" data-lang="js">
-<div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-tab"><span class="file-icon file-icon-js" aria-hidden="true"></span>example.js</span><button type="button" class="code-copy" v-copy-from="#code-4" aria-label="Copy example.js">Copy</button></div>
-<pre tabindex="0" class="shiki shiki-themes light-plus dark-plus" style="--shiki-light:#000000;--shiki-dark:#D4D4D4;--shiki-light-bg:#FFFFFF;--shiki-dark-bg:#1E1E1E"><code id="code-4"><span class="line"><span style="--shiki-light:#0000FF;--shiki-dark:#569CD6">function</span><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA"> truncate</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">str</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">max</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">ellipsis</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> = </span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">'…'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">) {</span></span>
-<span class="line"><span style="--shiki-light:#0000FF;--shiki-dark:#569CD6">  const</span><span style="--shiki-light:#0070C1;--shiki-dark:#4FC1FF"> segmenter</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> = </span><span style="--shiki-light:#0000FF;--shiki-dark:#569CD6">new</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE"> Intl</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">Segmenter</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#0000FF;--shiki-dark:#569CD6">undefined</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, { </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">granularity:</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> 'grapheme'</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> });</span></span>
-<span class="line"><span style="--shiki-light:#0000FF;--shiki-dark:#569CD6">  const</span><span style="--shiki-light:#0070C1;--shiki-dark:#4FC1FF"> parts</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> = </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">Array</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">from</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">segmenter</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">segment</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">str</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">), (</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">s</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">) </span><span style="--shiki-light:#0000FF;--shiki-dark:#569CD6">=></span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE"> s</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">segment</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">);</span></span>
-<span class="line"><span style="--shiki-light:#AF00DB;--shiki-dark:#C586C0">  if</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> (</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">parts</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">length</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> &#x3C;= </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">max</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">) </span><span style="--shiki-light:#AF00DB;--shiki-dark:#C586C0">return</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE"> str</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">;</span></span>
-<span class="line"><span style="--shiki-light:#AF00DB;--shiki-dark:#C586C0">  return</span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE"> parts</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">slice</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">0</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">, </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">max</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4"> - </span><span style="--shiki-light:#098658;--shiki-dark:#B5CEA8">1</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">).</span><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">join</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178">''</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">) + </span><span style="--shiki-light:#001080;--shiki-dark:#9CDCFE">ellipsis</span><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">;</span></span>
-<span class="line"><span style="--shiki-light:#000000;--shiki-dark:#D4D4D4">}</span></span></code></pre>
-</figure>
-      <p>It works, but it does not handle runtimes without <code>Intl.Segmenter</code>, word boundaries, multi character ellipses or invalid input. graphemely does, in about 1.3 kB gzipped when you only import <code>truncate</code>.</p>
-      <blockquote class="pull"><p>The ellipsis counts toward the limit, so the result <b>always fits the space you have.</b></p></blockquote>
-      <h2 id="install">Install</h2>
-      <!-- @install -->
-      <div class="install" v-tabs>
-        <div class="tabs tabs-line" role="tablist" aria-label="Package manager">
-          <button type="button" class="tab" role="tab" aria-selected="true" v-tab="npm">npm</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" v-tab="pnpm">pnpm</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" v-tab="yarn">yarn</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" v-tab="bun">bun</button>
-        </div>
-        <div class="install-panel" role="tabpanel" v-tab-panel="npm">
-<figure class="code terminal" data-lang="bash">
-<div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-tab"><span class="file-icon file-icon-bash" aria-hidden="true"></span>Terminal</span><button type="button" class="code-copy" v-copy-from="#code-5" aria-label="Copy command">Copy</button></div>
-<pre tabindex="0" class="shiki shiki-themes light-plus dark-plus" style="--shiki-light:#000000;--shiki-dark:#D4D4D4;--shiki-light-bg:#FFFFFF;--shiki-dark-bg:#1E1E1E"><code id="code-5"><span class="line"><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">npm</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> install</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> @kwy404/graphemely</span></span></code></pre>
-</figure>
-        </div>
-        <div class="install-panel" role="tabpanel" v-tab-panel="pnpm" hidden>
-<figure class="code terminal" data-lang="bash">
-<div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-tab"><span class="file-icon file-icon-bash" aria-hidden="true"></span>Terminal</span><button type="button" class="code-copy" v-copy-from="#code-6" aria-label="Copy command">Copy</button></div>
-<pre tabindex="0" class="shiki shiki-themes light-plus dark-plus" style="--shiki-light:#000000;--shiki-dark:#D4D4D4;--shiki-light-bg:#FFFFFF;--shiki-dark-bg:#1E1E1E"><code id="code-6"><span class="line"><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">pnpm</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> add</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> @kwy404/graphemely</span></span></code></pre>
-</figure>
-        </div>
-        <div class="install-panel" role="tabpanel" v-tab-panel="yarn" hidden>
-<figure class="code terminal" data-lang="bash">
-<div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-tab"><span class="file-icon file-icon-bash" aria-hidden="true"></span>Terminal</span><button type="button" class="code-copy" v-copy-from="#code-7" aria-label="Copy command">Copy</button></div>
-<pre tabindex="0" class="shiki shiki-themes light-plus dark-plus" style="--shiki-light:#000000;--shiki-dark:#D4D4D4;--shiki-light-bg:#FFFFFF;--shiki-dark-bg:#1E1E1E"><code id="code-7"><span class="line"><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">yarn</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> add</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> @kwy404/graphemely</span></span></code></pre>
-</figure>
-        </div>
-        <div class="install-panel" role="tabpanel" v-tab-panel="bun" hidden>
-<figure class="code terminal" data-lang="bash">
-<div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-tab"><span class="file-icon file-icon-bash" aria-hidden="true"></span>Terminal</span><button type="button" class="code-copy" v-copy-from="#code-8" aria-label="Copy command">Copy</button></div>
-<pre tabindex="0" class="shiki shiki-themes light-plus dark-plus" style="--shiki-light:#000000;--shiki-dark:#D4D4D4;--shiki-light-bg:#FFFFFF;--shiki-dark-bg:#1E1E1E"><code id="code-8"><span class="line"><span style="--shiki-light:#795E26;--shiki-dark:#DCDCAA">bun</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> add</span><span style="--shiki-light:#A31515;--shiki-dark:#CE9178"> @kwy404/graphemely</span></span></code></pre>
-</figure>
-        </div>
-      </div>
-      <!-- /@install -->
-      <p>Works in Node 16 and newer, all modern browsers, Deno and Bun. ESM and CommonJS, TypeScript types included, zero dependencies, about 2 kB gzipped. Try your own text in the <a href="./#playground">Text Lab</a>.</p>
-      <h2 id="related">Related guides</h2>
-      <!-- @related -->
-      <ol class="reading">
-        <li><a href="string-length-emoji.html"><span class="read-n">02</span><span class="read-text"><span class="read-title">Counting characters</span><span class="read-desc">Why an emoji can have a length of 2, and how to count what people see.</span></span><svg class="icon read-icon" aria-hidden="true"><use href="assets/icons.svg#i-length"/></svg></a></li>
-        <li><a href="split-string-into-characters.html"><span class="read-n">03</span><span class="read-text"><span class="read-title">Splitting text into characters</span><span class="read-desc">Visible characters instead of code units or code points.</span></span><svg class="icon read-icon" aria-hidden="true"><use href="assets/icons.svg#i-split"/></svg></a></li>
-        <li><a href="lone-surrogates.html"><span class="read-n">04</span><span class="read-text"><span class="read-title">Lone surrogates</span><span class="read-desc">Find and repair the broken halves of emoji.</span></span><svg class="icon read-icon" aria-hidden="true"><use href="assets/icons.svg#i-well"/></svg></a></li>
-      </ol>
-      <!-- /@related -->
-      </article>
     </div>
-  </main>
-  <!-- @footer -->
-  <footer class="colophon">
-    <div class="wrap">
-      <div class="colophon-head">
-        <p class="colophon-word">graphemely</p>
-        <p class="colophon-tag">String functions for JavaScript that count the characters people see.</p>
-      </div>
-      <div class="colophon-grid">
-        <div class="colophon-col">
-          <h2 class="colophon-title">Colophon</h2>
-          <p>Made by <a href="https://github.com/kwy404" rel="me noopener">Alexandre Kohler</a>.</p>
-          <p class="social">
-            <a href="https://github.com/kwy404" rel="me noopener" aria-label="Alexandre Kohler on GitHub"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-github"/></svg>GitHub</a>
-            <a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener" aria-label="Alexandre Kohler on LinkedIn"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-linkedin"/></svg>LinkedIn</a>
-          </p>
-          <p>Built with <a href="https://kwy404.github.io/monsoon/">Monsoon</a>.<br>Interactive parts built with <a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a>.</p>
-          <p class="colophon-type">Set in Fraunces, Newsreader and JetBrains Mono. Mascot Gem, drawings and code are MIT licensed.</p>
-        </div>
-        <nav class="colophon-col" aria-labelledby="f-guides">
-          <h2 class="colophon-title" id="f-guides">Guides</h2>
-          <ul>
-            <li><a href="truncate-string-with-emoji.html">Truncating text</a></li>
-            <li><a href="string-length-emoji.html">Counting characters</a></li>
-            <li><a href="split-string-into-characters.html">Splitting text into characters</a></li>
-            <li><a href="lone-surrogates.html">Lone surrogates</a></li>
-          </ul>
-        </nav>
-        <nav class="colophon-col" aria-labelledby="f-project">
-          <h2 class="colophon-title" id="f-project">Project</h2>
-          <ul>
-            <li><a href="./#playground">Text Lab</a></li>
-            <li><a href="./#api">API index</a></li>
-            <li><a href="https://github.com/kwy404/graphemely">GitHub</a></li>
-            <li><a href="https://www.npmjs.com/package/@kwy404/graphemely">npm</a></li>
-            <li><a href="https://github.com/kwy404/graphemely/blob/main/CHANGELOG.md">Changelog</a></li>
-            <li><a href="https://github.com/kwy404/graphemely/issues">Report an issue</a></li>
-          </ul>
-        </nav>
-        <nav class="colophon-col colophon-more" aria-labelledby="f-more">
-          <h2 class="colophon-title" id="f-more">More from kwy404</h2>
-          <ul>
-            <li><a href="https://kwy404.github.io/monsoon/">Monsoon</a><span>Utility first CSS from one file, no build step.</span></li>
-            <li><a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a><span>The HTML first JavaScript framework.</span></li>
-            <li><a href="https://kwy404.github.io/breakhound/">breakhound</a><span>Find bugs in any JavaScript library, no tests required.</span></li>
-            <li><a href="https://kwy404.github.io/vueleap/">vueleap</a><span>Migrate Vue 2 to Vue 3 with one command.</span></li>
-            <li><a href="https://kwy404.github.io/numberparrot/">numberparrot</a><span>Parse localized number and currency strings.</span></li>
-            <li><a href="https://kwy404.github.io/edgegoat/">edgegoat</a><span>Edge case test inputs: time zones, unicode, NaN and more.</span></li>
-            <li><a href="https://kwy404.github.io/cookieowl/">cookieowl</a><span>Cookie consent for LGPD and GDPR that really blocks trackers.</span></li>
-            <li><a href="https://kwy404.github.io/installkite/">installkite</a><span>Make any website installable and offline capable.</span></li>
-            <li><a href="https://kwy404.github.io/a11ymedic/">a11ymedic</a><span>Accessibility checker that gives the exact fix.</span></li>
-            <li><a href="https://kwy404.github.io/fontsketch/">fontsketch</a><span>Turn your handwriting into a font, in your browser.</span></li>
-            <li><a href="https://kwy404.github.io/kastor/">kastor</a><span>The TypeScript ORM for almost every database.</span></li>
-          </ul>
-        </nav>
-      </div>
-      <p class="colophon-base"><span>MIT licensed, 2026.</span><span class="season-icons" aria-hidden="true"></span><span>Every character on this site was counted by grapheme.</span></p>
+    <section class="gx-section gx-piece gx-alt" aria-labelledby="faq">
+    <svg class="gx-pin" viewBox="0 0 20 28" aria-hidden="true" focusable="false"><circle cx="10" cy="8" r="7" class="a-pin"/><path d="M10 15v11" class="a-ink a-w2"/></svg>
+    <div class="gx-wrap gx-narrow">
+      
+      <div class="gx-faq" v-component="gx-faq"><div class="gx-qa" :class="{ open: open === 0 }">
+        <h3><button type="button" id="faq-q0" aria-controls="faq-a0" :aria-expanded="open === 0 ? 'true' : 'false'" aria-expanded="true" @click="toggle(0)"><span>Does truncate count the ellipsis in the limit?</span><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-down"></use></svg></button></h3>
+        <div class="gx-qa-a" id="faq-a0" role="region" aria-labelledby="faq-q0" v-show="open === 0"><p>Yes. truncate(str, 10) returns at most 10 visible characters including the ellipsis, so the result always fits.</p></div>
+      </div><div class="gx-qa" :class="{ open: open === 1 }">
+        <h3><button type="button" id="faq-q1" aria-controls="faq-a1" :aria-expanded="open === 1 ? 'true' : 'false'" aria-expanded="false" @click="toggle(1)"><span>How do I truncate text for a database column limited in bytes?</span><svg class="gx-ic gx-ic-s" aria-hidden="true" focusable="false"><use href="#i-down"></use></svg></button></h3>
+        <div class="gx-qa-a" id="faq-a1" role="region" aria-labelledby="faq-q1" v-show="open === 1"><p>Use truncateBytes(str, maxBytes). It keeps the UTF‑8 size under the limit and cuts only between characters.</p></div>
+      </div></div>
     </div>
-  </footer>
-  <!-- /@footer -->
+  </section>
+    <section class="gx-section gx-piece" aria-labelledby="related">
+      <div class="gx-wrap">
+        <h2 id="related" class="gx-h2s">Related guides</h2>
+        <ul class="gx-envs gx-envs-s"><li><a class="gx-env gx-env-s" href="string-length-emoji.html"><span class="gx-env-no">02</span><h3>Counting characters</h3><p>Why an emoji can have a length of 2, and how to count what people see.</p></a></li><li><a class="gx-env gx-env-s" href="split-string-into-characters.html"><span class="gx-env-no">03</span><h3>Splitting text into characters</h3><p>Visible characters instead of code units or code points.</p></a></li><li><a class="gx-env gx-env-s" href="lone-surrogates.html"><span class="gx-env-no">04</span><h3>Lone surrogates</h3><p>Find and repair the broken halves of emoji.</p></a></li></ul>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="gx-foot">
+  <div class="gx-wrap">
+    <div class="gx-foot-top">
+      <div class="gx-foot-brand">
+        <p class="gx-foot-word"><svg class="gx-seal" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <circle cx="24" cy="24" r="22" class="a-seal-bg"/>
+    <rect x="15" y="14" width="18" height="20" class="a-thread-fill"/><path d="M15 19h18M15 24h18M15 29h18" class="a-thread-line"/>
+    <rect x="11" y="10" width="26" height="5" rx="2" class="a-wood"/><rect x="11" y="33" width="26" height="5" rx="2" class="a-wood"/>
+  </svg><span class="gx-word">graphe<b>mely</b></span></p>
+        <p>Count and cut text by the characters people see.</p>
+        <p class="gx-foot-built">Built with <a href="https://github.com/kwy404/monsoon">Monsoon</a>, <a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a> and <a href="https://github.com/kwy404/glyphfox">glyphfox</a>.</p>
+      </div>
+      <nav class="gx-foot-links" aria-label="Links">
+        <p class="gx-foot-h">Links</p>
+        <ul>
+          <li><a href="https://github.com/kwy404/graphemely">GitHub</a></li>
+          <li><a href="https://www.npmjs.com/package/@kwy404/graphemely">npm</a></li>
+          <li><a href="https://github.com/kwy404/graphemely/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/kwy404/graphemely/blob/main/CONTRIBUTING.md">Contributing</a></li>
+          <li><a href="https://github.com/kwy404/graphemely/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </nav>
+      <nav class="gx-foot-more" aria-label="More from kwy404">
+        <p class="gx-foot-h">More from kwy404</p>
+        <ul><li><a href="https://kwy404.github.io/monsoon/"><b>Monsoon</b><span>Utility first CSS from one file, no build step.</span></a></li><li><a href="https://kwy404.github.io/Voodoo.js/"><b>Voodoo.js</b><span>The HTML first JavaScript framework.</span></a></li><li><a href="https://kwy404.github.io/glyphfox/"><b>glyphfox</b><span>A fox sized set of line icons.</span></a></li><li><a href="https://kwy404.github.io/breakhound/"><b>breakhound</b><span>Find bugs in any JavaScript library, no tests required.</span></a></li><li><a href="https://kwy404.github.io/vueleap/"><b>vueleap</b><span>Migrate Vue 2 to Vue 3 with one command.</span></a></li><li><a href="https://kwy404.github.io/numberparrot/"><b>numberparrot</b><span>Parse localized number and currency strings.</span></a></li><li><a href="https://kwy404.github.io/edgegoat/"><b>edgegoat</b><span>Edge case test inputs: time zones, unicode, NaN and more.</span></a></li><li><a href="https://kwy404.github.io/cookieowl/"><b>cookieowl</b><span>Cookie consent for LGPD and GDPR that really blocks trackers.</span></a></li><li><a href="https://kwy404.github.io/installkite/"><b>installkite</b><span>Make any website installable and offline capable.</span></a></li><li><a href="https://kwy404.github.io/a11ymedic/"><b>a11ymedic</b><span>Accessibility checker that gives the exact fix.</span></a></li><li><a href="https://kwy404.github.io/fontsketch/"><b>fontsketch</b><span>Turn your handwriting into a font, in your browser.</span></a></li><li><a href="https://kwy404.github.io/kastor/"><b>kastor</b><span>The TypeScript ORM for almost every database.</span></a></li></ul>
+      </nav>
+    </div>
+    <p class="gx-foot-small">Made by Alexandre Kohler, MIT license. <a href="https://github.com/kwy404">github.com/kwy404</a> <a href="https://www.linkedin.com/in/alexandre-silva-173687256/">LinkedIn</a></p>
+  </div>
+</footer>
+<dialog id="palette" class="modal modal-top" aria-label="Search the docs">
+  <div class="command-palette" data-m-command data-m-command-hotkey="mod+k" data-m-command-empty="Nothing matches. Try truncate, length or ESLint.">
+    <label class="command-palette-search"><input class="command-palette-input" placeholder="Search guides, functions and sections" aria-label="Search guides, functions and sections"></label>
+    <div class="command-palette-list">
+      <p class="command-palette-heading">Guides</p>
+      <a class="command-palette-item" href="truncate-string-with-emoji.html" data-keywords="guide Truncate"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span>Truncating text</span></a>
+<a class="command-palette-item" href="string-length-emoji.html" data-keywords="guide Length"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span>Counting characters</span></a>
+<a class="command-palette-item" href="split-string-into-characters.html" data-keywords="guide Split"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span>Splitting text into characters</span></a>
+<a class="command-palette-item" href="lone-surrogates.html" data-keywords="guide Surrogates"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span>Lone surrogates</span></a>
+      <p class="command-palette-heading">On the home page</p>
+      <a class="command-palette-item" href="./#problem"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-hash"></use></svg><span>The problem in four lines</span></a>
+<a class="command-palette-item" href="./#playground"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-hash"></use></svg><span>Every character, measured</span></a>
+<a class="command-palette-item" href="./#how"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-hash"></use></svg><span>What holds a character together</span></a>
+<a class="command-palette-item" href="./#eslint"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-hash"></use></svg><span>ESLint plugin, running live</span></a>
+<a class="command-palette-item" href="./#api"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-hash"></use></svg><span>API</span></a>
+<a class="command-palette-item" href="./#install"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-hash"></use></svg><span>Install and import</span></a>
+<a class="command-palette-item" href="./#guides"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-hash"></use></svg><span>Fix the common string bugs</span></a>
+<a class="command-palette-item" href="./#faq"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-hash"></use></svg><span>Questions people ask</span></a>
+      <p class="command-palette-heading">Functions</p>
+      <a class="command-palette-item" href="./#fn-graphemes" data-keywords="function api graphemes"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>graphemes()</code></span></a>
+<a class="command-palette-item" href="./#fn-length" data-keywords="function api length"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>length()</code></span></a>
+<a class="command-palette-item" href="./#fn-count" data-keywords="function api count"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>count()</code></span></a>
+<a class="command-palette-item" href="./#fn-measure" data-keywords="function api measure"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>measure()</code></span></a>
+<a class="command-palette-item" href="./#fn-slice" data-keywords="function api slice"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>slice()</code></span></a>
+<a class="command-palette-item" href="./#fn-at" data-keywords="function api at"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>at()</code></span></a>
+<a class="command-palette-item" href="./#fn-splitAt" data-keywords="function api splitAt"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>splitAt()</code></span></a>
+<a class="command-palette-item" href="./#fn-truncate" data-keywords="function api truncate"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>truncate()</code></span></a>
+<a class="command-palette-item" href="./#fn-truncateBytes" data-keywords="function api truncateBytes"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>truncateBytes()</code></span></a>
+<a class="command-palette-item" href="./#fn-reverse" data-keywords="function api reverse"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>reverse()</code></span></a>
+<a class="command-palette-item" href="./#fn-padStart" data-keywords="function api padStart"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>padStart()</code></span></a>
+<a class="command-palette-item" href="./#fn-padEnd" data-keywords="function api padEnd"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>padEnd()</code></span></a>
+<a class="command-palette-item" href="./#fn-wrap" data-keywords="function api wrap"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>wrap()</code></span></a>
+<a class="command-palette-item" href="./#fn-isWellFormed" data-keywords="function api isWellFormed"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>isWellFormed()</code></span></a>
+<a class="command-palette-item" href="./#fn-toWellFormed" data-keywords="function api toWellFormed"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-braces"></use></svg><span><code>toWellFormed()</code></span></a>
+      <p class="command-palette-heading">ESLint rules</p>
+      <a class="command-palette-item" href="https://github.com/kwy404/graphemely/blob/main/docs/rules/no-unsafe-string-split.md" data-keywords="eslint rule lint"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg><span><code>graphemely/no-unsafe-string-split</code></span></a>
+<a class="command-palette-item" href="https://github.com/kwy404/graphemely/blob/main/docs/rules/no-unsafe-reverse.md" data-keywords="eslint rule lint"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg><span><code>graphemely/no-unsafe-reverse</code></span></a>
+<a class="command-palette-item" href="https://github.com/kwy404/graphemely/blob/main/docs/rules/prefer-graphemely-truncate.md" data-keywords="eslint rule lint"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg><span><code>graphemely/prefer-graphemely-truncate</code></span></a>
+      <p class="command-palette-heading">Links</p>
+      <a class="command-palette-item" href="https://github.com/kwy404/graphemely" data-keywords="source code repository github"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span>Source code on GitHub</span></a>
+      <a class="command-palette-item" href="https://www.npmjs.com/package/@kwy404/graphemely" data-keywords="package install npm"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-package"></use></svg><span>Package on npm</span></a>
+      <a class="command-palette-item" href="https://github.com/kwy404/graphemely/blob/main/CHANGELOG.md" data-keywords="releases versions changelog"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Changelog</span></a>
+      <button type="button" class="command-palette-item" data-action="theme" data-keywords="dark light mode appearance theme"><svg class="gx-ic" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><span>Switch light and dark theme</span></button>
+    </div>
+    <div class="command-palette-footer"><span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close the search">Close</button></form>
+</dialog>
 </body>
 </html>

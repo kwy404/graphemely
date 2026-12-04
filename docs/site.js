@@ -1,60 +1,37 @@
-// Site behaviour, written with Voodoo.js (https://kwy404.github.io/Voodoo.js/).
+// graphemely docs site behaviour, written with Voodoo.js
+// (https://kwy404.github.io/Voodoo.js/). Hand written, not generated.
 //
-// Voodoo.js loads from the CDN with `data-manual`, so this module can publish
-// helpers on `V.config.globals` before the first render and then start the page.
-// Everything else (theme toggle, menu, tabs, copy buttons, the rail scrollspy,
-// the paste and see demo, the Text Lab and the ESLint demo) is declared in the
-// HTML with v-* attributes. The special date theme is at the end of this file.
-import searchIndex from './search-index.js';
+// Voodoo.js loads from the CDN with `data-manual`, so this module can register
+// its components first and then start the page. The components are
+//   gx-table   the cutting table at the top of the home page (paste and see)
+//   gx-lab     the Text Lab: patches, counts and native against graphemely
+//   gx-lint    the live ESLint demo (the plugin's own rules, in the browser)
+//   gx-tabs, gx-faq, gx-menu   tabs, accordion and the language menu
+// Page wiring (copy buttons, command palette, special dates) comes after.
+// Every visible string comes from the JSON block #gx-i18n the build writes in
+// the page language, so nothing here is English only.
+import * as lib from './graphemely.js';
 
-/* Search dialog ---------------------------------------------------------- */
-
-function searchGlobals() {
-  const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-  const rank = { Guide: 0, Function: 0.2, Rule: 0.4, Home: 0.5, Section: 0.6 };
-  const entries = searchIndex.map((entry) => ({ ...entry, key: fold(entry.kind === 'Section' ? entry.title : `${entry.title} ${entry.page}`) }));
-  const start = entries.filter((e) => e.kind === 'Guide' || e.kind === 'Home').slice(0, 8);
-  let lastQuery = null;
-  let lastResult = start;
-
-  function find(query) {
-    const q = fold(String(query || '').trim());
-    if (q === lastQuery) return lastResult;
-    lastQuery = q;
-    if (!q) return (lastResult = start);
-    const words = q.split(/\s+/);
-    lastResult = entries
-      .filter((e) => words.every((w) => e.key.includes(w)))
-      .map((e) => ({ e, score: (fold(e.title).startsWith(words[0]) ? 0 : 1) + rank[e.kind] }))
-      .sort((a, b) => a.score - b.score)
-      .slice(0, 12)
-      .map(({ e }) => e);
-    return lastResult;
+const T = (() => {
+  try {
+    return JSON.parse(document.getElementById('gx-i18n').textContent);
+  } catch {
+    return null;
   }
+})();
+const V = window.V;
 
-  function openSearch() {
-    const dialog = document.getElementById('search');
-    if (!dialog || dialog.open) return;
-    dialog.showModal();
-    document.getElementById('search-input')?.focus();
-  }
-
-  function go(entry) {
-    if (!entry) return;
-    document.getElementById('search')?.close();
-    window.location.href = entry.url;
-  }
-
-  return { find, openSearch, go };
-}
-
-/* Shared text helpers ---------------------------------------------------- */
+/* Shared helpers ---------------------------------------------------------- */
 
 const cp = (...points) => String.fromCodePoint(...points);
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (s, vars) => String(s).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? String(vars[k]) : m));
+const { graphemes, isWellFormed, slice, truncate, truncateBytes, reverse, at } = lib;
+const encoder = new TextEncoder();
+const bytesOf = (text) => encoder.encode(text).length;
 
 /** Visible form of a piece of text: spaces, marks and invisible characters get a placeholder. */
-function glyphOf(text, isWellFormed) {
+function glyphOf(text) {
   if (text === ' ') return '\u{2423}';
   if (text === '\n' || text === '\r\n') return '\u{21B5}';
   if (!isWellFormed(text)) return '\u{FFFD}';
@@ -64,75 +41,45 @@ function glyphOf(text, isWellFormed) {
 }
 
 /** Shows each lone surrogate as the replacement character a browser draws for it. */
-function visible(text, isWellFormed) {
+function visible(text) {
   if (isWellFormed(text)) return text;
   return text.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '\u{FFFD}');
 }
 
-/* Paste and see ---------------------------------------------------------- */
+/** True when `value` is made of whole graphemes of `str`, starting at the beginning. */
+function cleanPrefix(str, value) {
+  if (!isWellFormed(value)) return false;
+  let joined = '';
+  for (const g of graphemes(str)) {
+    if (joined === value) return true;
+    joined += g;
+  }
+  return joined === value;
+}
 
-// One sample per special date, shown first while its theme is on. Written as
-// escapes, so no source file of the site contains a literal emoji.
+// Written as escapes, so no source file of the site contains a literal emoji.
+const FAMILY = `Hi ${cp(0x1f468, 0x200d, 0x1f469, 0x200d, 0x1f467)}!`;
 const SEASON_SAMPLES = {
-  newyear: { label: 'New Year', value: `Cheers ${cp(0x1f942)}${cp(0x1f386)}${cp(0x2728)}` },
-  carnival: { label: 'Carnival', value: `Samba ${cp(0x1f483, 0x1f3fd)}${cp(0x1f941)}${cp(0x1f3ad)}` },
-  easter: { label: 'Easter', value: `Egg hunt ${cp(0x1f430)}${cp(0x1f95a)}${cp(0x1f423)}` },
-  valentine: { label: 'Love', value: `Yours ${cp(0x1f469, 0x200d, 0x2764, 0xfe0f, 0x200d, 0x1f468)}${cp(0x1f48c)}` },
-  junina: { label: 'Bonfire', value: `Arrai\u{E1} ${cp(0x1f33d)}${cp(0x1f525)}${cp(0x1f3b6)}` },
-  halloween: { label: 'Halloween', value: `Boo ${cp(0x1f383)}${cp(0x1f47b)}${cp(0x1f9d9, 0x1f3fd, 0x200d, 0x2640, 0xfe0f)}` },
-  christmas: { label: 'Christmas', value: `Ho ho ${cp(0x1f385, 0x1f3fd)}${cp(0x1f384)}${cp(0x2603, 0xfe0f)}` },
+  newyear: `Cheers ${cp(0x1f942)}${cp(0x1f386)}${cp(0x2728)}`,
+  carnival: `Samba ${cp(0x1f483, 0x1f3fd)}${cp(0x1f941)}${cp(0x1f3ad)}`,
+  easter: `Egg hunt ${cp(0x1f430)}${cp(0x1f95a)}${cp(0x1f423)}`,
+  valentine: `Yours ${cp(0x1f469, 0x200d, 0x2764, 0xfe0f, 0x200d, 0x1f468)}${cp(0x1f48c)}`,
+  junina: `Arrai\u{E1} ${cp(0x1f33d)}${cp(0x1f525)}${cp(0x1f3b6)}`,
+  halloween: `Boo ${cp(0x1f383)}${cp(0x1f47b)}${cp(0x1f9d9, 0x1f3fd, 0x200d, 0x2640, 0xfe0f)}`,
+  christmas: `Ho ho ${cp(0x1f385, 0x1f3fd)}${cp(0x1f384)}${cp(0x2603, 0xfe0f)}`,
 };
 
-function peekGlobals({ graphemes, isWellFormed, slice }) {
-  const MAX_TILES = 40;
-  const base = [
-    { id: 'family', label: 'Family', value: `Hi ${cp(0x1f468, 0x200d, 0x1f469, 0x200d, 0x1f467)}!` },
-    { id: 'flags', label: 'Flags', value: `Ol\u{E1} ${cp(0x1f1e7, 0x1f1f7)}${cp(0x1f1f5, 0x1f1f9)}` },
-    { id: 'accents', label: 'Accents', value: 'Cafe\u{301} cre\u{300}me' },
-    { id: 'skin', label: 'Skin tones', value: `Nice ${cp(0x1f44d, 0x1f3fd)}${cp(0x1f44b, 0x1f3ff)}` },
-  ];
-  let listFor = null;
-  let list = base;
+/* The cutting table: paste and see ----------------------------------------- */
 
-  /** The examples, with the special date one first while its theme is on. */
-  function samples() {
-    const season = document.documentElement.getAttribute('data-season');
-    if (season !== listFor) {
-      listFor = season;
-      const extra = SEASON_SAMPLES[season];
-      list = extra ? [{ id: season, ...extra }, ...base.slice(0, 3)] : base;
-    }
-    return list;
-  }
+const MAX_TILES = 36;
 
-  /**
-   * Types the first example in, one character at a time, until the visitor
-   * takes over. Called by v-init with `this` set to the demo's scope.
-   */
-  function intro() {
-    const scope = this;
-    const sample = samples()[0].value;
-    if (reducedMotion()) {
-      scope.text = sample;
-      return;
-    }
-    const parts = graphemes(sample);
-    let shown = 0;
-    const step = () => {
-      if (scope.touched) return;
-      shown += 1;
-      scope.text = parts.slice(0, shown).join('');
-      if (shown < parts.length) setTimeout(step, parts[shown - 1] === ' ' ? 130 : 80);
-    };
-    setTimeout(step, 450);
-  }
-
+function makePeek() {
   let memoKey = null;
   let memo = null;
   let lastKeys = new Set();
 
-  /** Everything the demo shows for one text and one cut position (-1 picks one). */
-  function peek(text, cut) {
+  /** Everything the table shows for one text and one cut position (-1 picks one). */
+  return function peek(text, cut) {
     const str = String(text ?? '');
     const want = Number(cut);
     const key = `${want}\u{0}${str}`;
@@ -156,17 +103,19 @@ function peekGlobals({ graphemes, isWellFormed, slice }) {
       if (n < 0) n = Math.min(total, 5);
     }
 
-    // Only tiles that were not on screen before animate in, staggered from the first new one.
+    // Only patches that were not on screen before animate in, staggered from the first new one.
     const keys = new Set();
     let firstNew = -1;
     const tiles = parts.slice(0, MAX_TILES).map((g, i) => {
       const k = `${i}:${g}`;
       keys.add(k);
       if (firstNew < 0 && !lastKeys.has(k)) firstNew = i;
+      const points = Array.from(g).length;
       return {
         key: k,
         d: firstNew < 0 ? 0 : Math.min(i - firstNew, 14),
-        glyph: glyphOf(g, isWellFormed),
+        glyph: glyphOf(g),
+        n: points > 1 ? String(points) : '',
         kept: i < n,
         edge: i === n - 1 && n < total,
         torn: starts[i] < n && n < starts[i] + g.length,
@@ -176,9 +125,9 @@ function peekGlobals({ graphemes, isWellFormed, slice }) {
 
     const units = str.length;
     let verdict;
-    if (!total) verdict = 'Nothing here yet. Paste a message, a name or a row of emoji.';
-    else if (units === total) verdict = 'Here .length agrees with your eyes. Now try an emoji.';
-    else verdict = `${units} UTF-16 units for ${total} characters: .length is off by ${units - total}.`;
+    if (!total) verdict = T.table.empty;
+    else if (units === total) verdict = T.table.agree;
+    else verdict = fmt(T.table.off, { units, total, diff: units - total });
 
     memoKey = key;
     memo = {
@@ -188,79 +137,152 @@ function peekGlobals({ graphemes, isWellFormed, slice }) {
       rest: Math.max(0, total - MAX_TILES),
       n,
       max: total,
+      ticks: total <= MAX_TILES ? Array.from({ length: Math.max(0, total - 1) }, (_, i) => i + 1) : [],
       verdict,
-      native: visible(str.slice(0, n), isWellFormed),
+      native: visible(str.slice(0, n)),
       nativeOk: ends.has(n),
       mine: slice(str, 0, n),
     };
     return memo;
-  }
-
-  return { samples, intro, peek };
+  };
 }
 
-/* Text Lab --------------------------------------------------------------- */
+function defineTable() {
+  const peek = makePeek();
+  V.component('gx-table', {
+    state() {
+      return { text: '', cut: -1, touched: false, T };
+    },
+    methods: {
+      samples() {
+        const season = document.documentElement.getAttribute('data-season');
+        const base = [
+          { id: 'family', label: T.table.family, value: FAMILY },
+          { id: 'flags', label: T.table.flags, value: `Ol\u{E1} ${cp(0x1f1e7, 0x1f1f7)}${cp(0x1f1f5, 0x1f1f9)}` },
+          { id: 'accents', label: T.table.accents, value: 'Cafe\u{301} cre\u{300}me' },
+          { id: 'skin', label: T.table.skin, value: `Nice ${cp(0x1f44d, 0x1f3fd)}${cp(0x1f44b, 0x1f3ff)}` },
+        ];
+        if (season && SEASON_SAMPLES[season]) return [{ id: season, label: T.season.samples[season], value: SEASON_SAMPLES[season] }, ...base.slice(0, 3)];
+        return base;
+      },
+      view() {
+        return peek(this.text, this.cut);
+      },
+      more(n) {
+        return fmt(T.table.more, { n });
+      },
+      pick(p) {
+        this.text = p.value;
+        this.cut = -1;
+        this.touched = true;
+      },
+      typed() {
+        this.cut = -1;
+        this.touched = true;
+      },
+      step(d) {
+        const v = this.view();
+        this.cut = Math.max(0, Math.min(v.max, v.n + d));
+        this.touched = true;
+      },
+      slide(e) {
+        const v = this.view();
+        const map = { ArrowLeft: v.n - 1, ArrowDown: v.n - 1, ArrowRight: v.n + 1, ArrowUp: v.n + 1, Home: 0, End: v.max, PageDown: v.n - 5, PageUp: v.n + 5 };
+        if (!(e.key in map)) return;
+        e.preventDefault();
+        this.cut = Math.max(0, Math.min(v.max, map[e.key]));
+        this.touched = true;
+      },
+      grab(e) {
+        const el = e.currentTarget;
+        const v = this.view();
+        const move = (ev) => {
+          const r = el.getBoundingClientRect();
+          const f = (ev.clientX - r.left) / Math.max(1, r.width);
+          this.cut = Math.max(0, Math.min(v.max, Math.round(f * v.max)));
+          this.touched = true;
+        };
+        const up = () => {
+          el.removeEventListener('pointermove', move);
+          el.removeEventListener('pointerup', up);
+          el.removeEventListener('pointercancel', up);
+        };
+        move(e);
+        try {
+          el.setPointerCapture(e.pointerId);
+        } catch {
+          /* synthetic events have no active pointer */
+        }
+        el.focus();
+        el.addEventListener('pointermove', move);
+        el.addEventListener('pointerup', up);
+        el.addEventListener('pointercancel', up);
+      },
+    },
+    mounted() {
+      // Types the first example in, one character at a time, until the visitor takes over.
+      const sample = this.samples()[0].value;
+      if (reducedMotion()) {
+        this.text = sample;
+        return;
+      }
+      const parts = graphemes(sample);
+      let shown = 0;
+      const step = () => {
+        if (this.touched) return;
+        shown += 1;
+        this.text = parts.slice(0, shown).join('');
+        if (shown < parts.length) setTimeout(step, parts[shown - 1] === ' ' ? 130 : 80);
+      };
+      setTimeout(step, 450);
+    },
+  });
+}
 
-function labGlobals({ graphemes, isWellFormed, reverse, slice, truncate, at }) {
-  const ELLIPSIS = '\u{2026}';
-  const encoder = new TextEncoder();
-  const bytes = (text) => encoder.encode(text).length;
+/* The Text Lab -------------------------------------------------------------- */
 
-  // Built from escapes, so no source file of the site contains a literal emoji.
-  const presets = [
-    { id: 'family', label: 'Family', value: `Hi ${cp(0x1f468, 0x200d, 0x1f469, 0x200d, 0x1f467)}!` },
-    { id: 'flags', label: 'Flags', value: `Flags ${cp(0x1f1e7, 0x1f1f7)}${cp(0x1f1fa, 0x1f1f8)}${cp(0x1f3f4, 0xe0067, 0xe0062, 0xe0065, 0xe006e, 0xe0067, 0xe007f)}` },
-    { id: 'skin', label: 'Skin tones', value: `Nice ${cp(0x1f44d, 0x1f3fd)} work ${cp(0x1f469, 0x1f3fd, 0x200d, 0x1f4bb)}` },
-    { id: 'accents', label: 'Accents', value: 'cafe\u{301} vs caf\u{e9}' },
-    { id: 'scripts', label: 'Hangul, Thai, Devanagari', value: `${cp(0xd55c, 0xae00)} ${cp(0x1100, 0x1161, 0x11a8)} ${cp(0xe19, 0xe49, 0xe33)} ${cp(0x915, 0x93f, 0x924, 0x93e, 0x92c)}` },
-    { id: 'keycaps', label: 'Keycaps', value: `PIN ${cp(0x31, 0xfe0f, 0x20e3)}${cp(0x32, 0xfe0f, 0x20e3)}${cp(0x33, 0xfe0f, 0x20e3)}` },
-    { id: 'hearts', label: 'Hearts', value: `I ${cp(0x2764, 0xfe0f)} JS ${cp(0x2764, 0xfe0f, 0x200d, 0x1f525)}` },
-    { id: 'plain', label: 'Plain text', value: 'Hello world' },
-  ];
+const PRESETS = [
+  { id: 'family', key: 'pFamily', value: FAMILY },
+  { id: 'flags', key: 'pFlags', value: `Flags ${cp(0x1f1e7, 0x1f1f7)}${cp(0x1f1fa, 0x1f1f8)}${cp(0x1f3f4, 0xe0067, 0xe0062, 0xe0065, 0xe006e, 0xe0067, 0xe007f)}` },
+  { id: 'skin', key: 'pSkin', value: `Nice ${cp(0x1f44d, 0x1f3fd)} work ${cp(0x1f469, 0x1f3fd, 0x200d, 0x1f4bb)}` },
+  { id: 'accents', key: 'pAccents', value: 'cafe\u{301} vs caf\u{e9}' },
+  { id: 'scripts', key: 'pScripts', value: `${cp(0xd55c, 0xae00)} ${cp(0x1100, 0x1161, 0x11a8)} ${cp(0xe19, 0xe49, 0xe33)} ${cp(0x915, 0x93f, 0x924, 0x93e, 0x92c)}` },
+  { id: 'keycaps', key: 'pKeycaps', value: `PIN ${cp(0x31, 0xfe0f, 0x20e3)}${cp(0x32, 0xfe0f, 0x20e3)}${cp(0x33, 0xfe0f, 0x20e3)}` },
+  { id: 'hearts', key: 'pHearts', value: `I ${cp(0x2764, 0xfe0f)} JS ${cp(0x2764, 0xfe0f, 0x200d, 0x1f525)}` },
+  { id: 'plain', key: 'pPlain', value: 'Hello world' },
+];
 
-  const hex = (point) => 'U+' + point.toString(16).toUpperCase().padStart(4, '0');
+const hex = (point) => 'U+' + point.toString(16).toUpperCase().padStart(4, '0');
 
-  /** A short tag for the code points that build sequences. */
-  function role(ch) {
-    const p = ch.codePointAt(0);
-    if (!isWellFormed(ch)) return 'lone half';
-    if (p === 0x200d) return 'joiner';
-    if (p === 0xfe0f || p === 0xfe0e) return 'variation';
-    if (p >= 0x1f3fb && p <= 0x1f3ff) return 'skin tone';
-    if (p >= 0x1f1e6 && p <= 0x1f1ff) return 'regional';
-    if (p >= 0xe0020 && p <= 0xe007f) return 'tag';
-    if (p === 0x20e3) return 'keycap';
-    if (/\p{M}/u.test(ch)) return 'mark';
-    if (p >= 0x1100 && p <= 0x11ff) return 'jamo';
-    return '';
-  }
+/** A short tag key for the code points that build sequences. */
+function roleOf(ch) {
+  const p = ch.codePointAt(0);
+  if (!isWellFormed(ch)) return 'lone';
+  if (p === 0x200d) return 'joiner';
+  if (p === 0xfe0f || p === 0xfe0e) return 'variation';
+  if (p >= 0x1f3fb && p <= 0x1f3ff) return 'skin';
+  if (p >= 0x1f1e6 && p <= 0x1f1ff) return 'regional';
+  if (p >= 0xe0020 && p <= 0xe007f) return 'tag';
+  if (p === 0x20e3) return 'keycap';
+  if (/\p{M}/u.test(ch)) return 'mark';
+  if (p >= 0x1100 && p <= 0x11ff) return 'jamo';
+  return '';
+}
 
-  const glyph = (text) => glyphOf(text, isWellFormed);
-
-  /** True when `value` is made of whole graphemes of `str`, starting at the beginning. */
-  function cleanPrefix(str, value) {
-    if (!isWellFormed(value)) return false;
-    let joined = '';
-    for (const g of graphemes(str)) {
-      if (joined === value) return true;
-      joined += g;
-    }
-    return joined === value;
-  }
-
+function makeLab() {
+  const V_ = T.lab.v;
   const ok = (label) => ({ cls: 'ok', label });
   const bad = (label) => ({ cls: 'bad', label });
   const warn = (label) => ({ cls: 'warn', label });
-  const show = (text) => (text === undefined ? 'undefined' : text);
-
+  const show = (text) => (text === undefined ? T.lab.undefined : text);
   let memoKey = null;
   let memo = null;
 
-  /** Everything the lab shows for one text and one length, computed once. */
-  function lab(text, max) {
+  return function lab(text, max, budget) {
     const str = String(text ?? '');
-    const n = Math.max(0, Number(max) || 0);
-    const key = `${n}\u{0}${str}`;
+    const n = Math.max(0, Math.floor(Number(max) || 0));
+    const b = Math.max(0, Math.floor(Number(budget) || 0));
+    const key = `${n}\u{0}${b}\u{0}${str}`;
     if (key === memoKey) return memo;
 
     const parts = graphemes(str);
@@ -270,123 +292,94 @@ function labGlobals({ graphemes, isWellFormed, reverse, slice, truncate, at }) {
     const nativeCut = str.length > n ? Math.max(0, n - 1) : str.length;
 
     let offset = 0;
-    const tiles = parts.map((g, i) => {
+    const tiles = parts.slice(0, 120).map((g, i) => {
       const start = offset;
       offset += g.length;
       return {
-        i,
+        key: `${i}:${g}`,
         n: String(i + 1).padStart(2, '0'),
-        glyph: glyph(g),
-        points: Array.from(g, (ch) => ({ hex: hex(ch.codePointAt(0)), role: role(ch) })),
-        units: g.length,
-        bytes: bytes(g),
+        glyph: glyphOf(g),
+        points: Array.from(g, (ch) => ({ hex: hex(ch.codePointAt(0)), role: roleOf(ch) })),
+        meta: fmt(T.lab.meta, { units: g.length, bytes: bytesOf(g) }),
         kept: i < keep,
-        edge: cutting && i === keep - 1,
         torn: str.length > n && start < nativeCut && nativeCut < offset,
       };
     });
 
     const nSlice = str.slice(0, n);
-    const nTrunc = str.length > n ? str.slice(0, Math.max(0, n - 1)) + ELLIPSIS : str;
+    const nTrunc = str.length > n ? str.slice(0, Math.max(0, n - 1)) + '\u{2026}' : str;
     const nReverse = str.split('').reverse().join('');
     const gReverse = reverse(str);
-    const units = str.split('').length;
+    const pieces = str.split('').length;
 
-    let truncVerdict = ok('fits');
+    let truncVerdict = ok(V_.fits);
     if (str.length > n) {
-      if (!cleanPrefix(str, str.slice(0, Math.max(0, n - 1)))) truncVerdict = bad('cuts a character');
-      else if (total <= n) truncVerdict = warn('cut text that already fit');
-      else truncVerdict = ok('whole characters');
+      if (!cleanPrefix(str, str.slice(0, Math.max(0, n - 1)))) truncVerdict = bad(V_.cuts);
+      else if (total <= n) truncVerdict = warn(V_.overcut);
+      else truncVerdict = ok(V_.whole);
     }
 
+    // Native byte cut: encode, keep b bytes, decode. A cut inside a character leaves U+FFFD.
+    const nBytes = new TextDecoder().decode(encoder.encode(str).slice(0, b));
+    let bytesVerdict;
+    if (bytesOf(str) <= b) bytesVerdict = ok(V_.fits);
+    else if (nBytes.includes('\u{FFFD}') && !str.includes('\u{FFFD}')) bytesVerdict = bad(V_.badBytes);
+    else if (!cleanPrefix(str, nBytes)) bytesVerdict = bad(V_.cuts);
+    else bytesVerdict = ok(V_.whole);
+
     const rows = [
-      {
-        op: 'Length',
-        native: 'str.length',
-        nativeOut: String(str.length),
-        verdict: str.length === total ? ok('matches') : bad('counts code units'),
-        mine: 'length(str)',
-        mineOut: String(total),
-        note: 'what people see',
-      },
-      {
-        op: 'Slice',
-        native: `str.slice(0, ${n})`,
-        nativeOut: nSlice,
-        verdict: cleanPrefix(str, nSlice) ? ok('whole characters') : bad('cuts a character'),
-        mine: `slice(str, 0, ${n})`,
-        mineOut: slice(str, 0, n),
-        note: 'whole characters',
-      },
-      {
-        op: 'Truncate',
-        native: `str.slice(0, ${Math.max(0, n - 1)}) + '\u{2026}'`,
-        nativeOut: nTrunc,
-        verdict: truncVerdict,
-        mine: `truncate(str, ${n})`,
-        mineOut: truncate(str, n),
-        note: 'fits, whole characters',
-      },
-      {
-        op: 'Reverse',
-        native: "str.split('').reverse().join('')",
-        nativeOut: nReverse,
-        verdict: nReverse === gReverse ? ok('matches') : bad('scrambled'),
-        mine: 'reverse(str)',
-        mineOut: gReverse,
-        note: 'characters intact',
-      },
-      {
-        op: 'Last character',
-        native: 'str.at(-1)',
-        nativeOut: show(str.at(-1)),
-        verdict: str.at(-1) === at(str, -1) ? ok('matches') : bad('half a character'),
-        mine: 'at(str, -1)',
-        mineOut: show(at(str, -1)),
-        note: 'the whole character',
-      },
-      {
-        op: 'Split',
-        native: "str.split('')",
-        nativeOut: `${units} items`,
-        verdict: units === total ? ok('matches') : bad(`${units} pieces, ${total} characters`),
-        mine: 'graphemes(str)',
-        mineOut: `${total} items`,
-        note: 'one item per character',
-      },
-    ];
+      { id: 'length', native: 'str.length', nativeOut: String(str.length), verdict: str.length === total ? ok(V_.matches) : bad(V_.units), mine: 'length(str)', mineOut: String(total) },
+      { id: 'slice', native: `str.slice(0, ${n})`, nativeOut: nSlice, verdict: cleanPrefix(str, nSlice) ? ok(V_.whole) : bad(V_.cuts), mine: `slice(str, 0, ${n})`, mineOut: slice(str, 0, n) },
+      { id: 'truncate', native: `str.slice(0, ${Math.max(0, n - 1)}) + '\u{2026}'`, nativeOut: nTrunc, verdict: truncVerdict, mine: `truncate(str, ${n})`, mineOut: truncate(str, n) },
+      { id: 'bytes', native: `decode(encode(str).slice(0, ${b}))`, nativeOut: nBytes, verdict: bytesVerdict, mine: `truncateBytes(str, ${b})`, mineOut: truncateBytes(str, b) },
+      { id: 'reverse', native: "str.split('').reverse().join('')", nativeOut: nReverse, verdict: nReverse === gReverse ? ok(V_.matches) : bad(V_.scrambled), mine: 'reverse(str)', mineOut: gReverse },
+      { id: 'last', native: 'str.at(-1)', nativeOut: show(str.at(-1)), verdict: str.at(-1) === at(str, -1) ? ok(V_.matches) : bad(V_.half), mine: 'at(str, -1)', mineOut: show(at(str, -1)) },
+      { id: 'split', native: "str.split('')", nativeOut: fmt(T.lab.items, { n: pieces }), verdict: pieces === total ? ok(V_.matches) : bad(fmt(V_.pieces, { units: pieces, total })), mine: 'graphemes(str)', mineOut: fmt(T.lab.items, { n: total }) },
+    ].map((r) => ({ ...r, op: T.lab.ops[r.id], note: T.lab.notes[r.id] }));
 
     memoKey = key;
-    memo = {
-      units: str.length,
-      points: Array.from(str).length,
-      total,
-      bytes: bytes(str),
-      tiles,
-      rows,
-      cutting,
-      keep,
-      torn: tiles.some((t) => t.torn),
-    };
+    memo = { units: str.length, points: Array.from(str).length, total, bytesTotal: bytesOf(str), tiles, rows };
     return memo;
-  }
-
-  return { presets, lab };
+  };
 }
 
-/* ESLint demo ------------------------------------------------------------ */
+function defineLab() {
+  const lab = makeLab();
+  V.component('gx-lab', {
+    state() {
+      return { text: FAMILY, max: 5, bytes: 10, presets: PRESETS, T };
+    },
+    methods: {
+      view() {
+        return lab(this.text, this.max, this.bytes);
+      },
+      bump(which, d) {
+        this[which] = Math.max(0, Math.min(999, (Number(this[which]) || 0) + d));
+      },
+      setNum(which, e) {
+        const v = String(e.target.value).replace(/\D/g, '').slice(0, 3);
+        e.target.value = v;
+        this[which] = v === '' ? 0 : Number(v);
+      },
+    },
+  });
+}
 
-function lintGlobals({ lint }) {
-  const sample = [
-    "import { truncate } from '@kwy404/graphemely';",
-    '',
-    'export function preview(post) {',
-    "  const letters = post.title.split('');",
-    "  const backwards = [...post.title].reverse().join('');",
-    "  return post.body.slice(0, 80) + '...';",
-    '}',
-  ].join('\n');
+/* The ESLint demo ----------------------------------------------------------- */
 
+const LINT_SAMPLE = [
+  "import { truncate } from '@kwy404/graphemely';",
+  '',
+  'export function preview(post) {',
+  "  const letters = post.title.split('');",
+  "  const backwards = [...post.title].reverse().join('');",
+  "  return post.body.slice(0, 80) + '...';",
+  '}',
+].join('\n');
+
+const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function defineLint(linter) {
   let memoCode = null;
   let memo = null;
 
@@ -394,9 +387,15 @@ function lintGlobals({ lint }) {
   function check(code) {
     const text = String(code ?? '');
     if (text === memoCode) return memo;
-    const result = lint(text);
+    const result = linter.lint(text);
+    const problems = result.problems.map((p) => {
+      let message = p.message;
+      if (p.rule && p.messageId && T.linter.messages[p.messageId]) message = fmt(T.linter.messages[p.messageId], p.data || {});
+      else if (!p.rule) message = fmt(T.linter.parseError, { detail: p.message.replace(/^Parsing error:\s*/, '') });
+      return { ...p, html: escapeHtml(message).replace(/`([^`]+)`/g, '<code>$1</code>') };
+    });
     const marked = new Uint8Array(text.length + 1);
-    for (const p of result.problems) {
+    for (const p of problems) {
       const end = Math.min(Math.max(p.end, p.start + 1), text.length);
       for (let i = p.start; i < end; i++) marked[i] = p.rule ? 1 : 2;
     }
@@ -420,44 +419,221 @@ function lintGlobals({ lint }) {
       offset += line.length + 1;
     }
     memoCode = text;
-    memo = { problems: result.problems, lines, count: result.problems.length, fatal: result.fatal };
+    memo = { problems, lines, count: problems.length };
     return memo;
   }
 
-  /** Keeps the marked layer under the textarea scrolled with it. */
-  function syncScroll(event) {
-    const area = event.target;
-    const layer = area.previousElementSibling;
-    if (layer) {
-      layer.scrollTop = area.scrollTop;
-      layer.scrollLeft = area.scrollLeft;
-    }
-  }
-
-  return { sample, check, syncScroll };
+  V.component('gx-lint', {
+    state() {
+      return { code: LINT_SAMPLE, T };
+    },
+    methods: {
+      view() {
+        return check(this.code);
+      },
+      countText() {
+        const c = this.view().count;
+        return c === 0 ? '0' : c === 1 ? T.linter.count1 : fmt(T.linter.count, { n: c });
+      },
+      where(p) {
+        return fmt(T.linter.line, { line: p.line, col: p.column });
+      },
+      sync(e) {
+        const area = e.target;
+        const layer = area.previousElementSibling;
+        if (layer) {
+          layer.scrollTop = area.scrollTop;
+          layer.scrollLeft = area.scrollLeft;
+        }
+      },
+    },
+  });
 }
 
-/* Special dates ---------------------------------------------------------- */
+/* Tabs, accordion and the language menu ------------------------------------ */
+
+function defineSmall() {
+  V.component('gx-tabs', {
+    state() {
+      return { tab: 0 };
+    },
+    methods: {
+      keys(e) {
+        const tabs = [].slice.call(e.currentTarget.querySelectorAll('[role=tab]'));
+        const cur = this.tab;
+        let next = cur;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (cur + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (cur - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        this.tab = next;
+        tabs[next].focus();
+      },
+    },
+  });
+
+  V.component('gx-faq', {
+    state() {
+      return { open: 0 };
+    },
+    methods: {
+      toggle(i) {
+        this.open = this.open === i ? -1 : i;
+      },
+    },
+  });
+
+  V.component('gx-menu', {
+    state() {
+      return { open: false };
+    },
+    mounted() {
+      const el = this.$el;
+      document.addEventListener('click', (e) => {
+        if (this.open && el && !el.contains(e.target)) this.open = false;
+      });
+      el.addEventListener('focusout', (e) => {
+        if (this.open && e.relatedTarget && !el.contains(e.relatedTarget)) this.open = false;
+      });
+      // Remember a language picked by hand, so the home page stops guessing.
+      el.addEventListener('click', (e) => {
+        const a = e.target instanceof Element ? e.target.closest('a[data-lang]') : null;
+        if (!a) return;
+        try {
+          localStorage.setItem('graphemely:lang', a.getAttribute('data-lang'));
+        } catch {
+          /* storage blocked */
+        }
+      });
+    },
+    methods: {
+      items() {
+        return [].slice.call(this.$el.querySelectorAll('[role=menuitem]'));
+      },
+      focusItem(i) {
+        this.$nextTick().then(() => {
+          const list = this.items();
+          if (!list.length) return;
+          if (i < 0) i = list.findIndex((a) => a.getAttribute('aria-current'));
+          list[Math.max(0, Math.min(list.length - 1, i))].focus();
+        });
+      },
+      toggle() {
+        this.open = !this.open;
+      },
+      btnKeys(e) {
+        if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          this.open = true;
+          this.focusItem(e.key === 'ArrowDown' ? 0 : -1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          this.open = true;
+          this.focusItem(99);
+        } else if (e.key === 'Escape') {
+          this.open = false;
+        }
+      },
+      listKeys(e) {
+        const list = this.items();
+        const cur = list.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          list[(cur + 1) % list.length].focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          list[(cur - 1 + list.length) % list.length].focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          list[0].focus();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          list[list.length - 1].focus();
+        } else if (e.key === 'Escape' || e.key === 'Tab') {
+          this.open = false;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            const b = this.$el.querySelector('.gx-lang-btn');
+            if (b) b.focus();
+          }
+        }
+      },
+    },
+  });
+}
+
+/* Page wiring -------------------------------------------------------------- */
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.append(area);
+    area.select();
+    let done = false;
+    try {
+      done = document.execCommand('copy');
+    } catch {
+      /* no clipboard at all */
+    }
+    area.remove();
+    return done;
+  }
+}
+
+function wirePage() {
+  document.addEventListener('click', async (e) => {
+    const t = e.target instanceof Element ? e.target : e.target.parentElement;
+    if (!t) return;
+    const copy = t.closest('.gx-copy[data-copy]');
+    if (copy) {
+      const target = document.querySelector(copy.getAttribute('data-copy'));
+      if (target && (await copyText(target.textContent.replace(/\n$/, '')))) {
+        copy.textContent = copy.getAttribute('data-done');
+        copy.classList.add('is-done');
+        clearTimeout(copy._gx);
+        copy._gx = setTimeout(() => {
+          copy.textContent = copy.getAttribute('data-label');
+          copy.classList.remove('is-done');
+        }, 1600);
+      }
+      return;
+    }
+    if (t.closest('[data-open-palette]')) {
+      e.preventDefault();
+      const d = document.getElementById('palette');
+      if (!d) return;
+      const cmd = d.querySelector('.command-palette');
+      if (cmd && cmd.monsoon && cmd.monsoon.command) cmd.monsoon.command.open();
+      else if (!d.open) d.showModal();
+      return;
+    }
+    const item = t.closest('#palette .command-palette-item');
+    if (item && item.dataset.action === 'theme') {
+      const b = document.querySelector('.gx-theme');
+      if (b) b.click();
+      else if (V && V.theme) V.theme.toggle();
+    }
+  });
+}
+
+/* Special dates ------------------------------------------------------------ */
 // seasons.js (loaded in the head) picks the season and sets data-season on
 // <html>; the costume, the garland and the colors follow in CSS. Here: the chip
-// with the off switch, the seasonal icons and the falling particles.
-
-const SEASON_ICONS = {
-  newyear: ['firework', 'glass', 'clock'],
-  carnival: ['mask', 'popper', 'drum'],
-  easter: ['egg', 'bunny', 'tulip'],
-  valentine: ['heart', 'letter', 'balloon'],
-  junina: ['bonfire', 'corn', 'flags'],
-  halloween: ['pumpkin', 'bat', 'ghost'],
-  christmas: ['tree', 'snowflake', 'gift'],
-};
+// with the off switch and the falling particles.
 
 const isDark = () => {
   const theme = document.documentElement.getAttribute('data-theme');
   return theme === 'dark' || (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 };
 
-// What falls, rises or bursts over the cover, per season.
 const FX = {
   newyear: { mode: 'burst', colors: ['#FBBF24', '#22D3EE', '#F472B6', '#A78BFA'] },
   carnival: { mode: 'fall', shape: 'rect', colors: ['#F43F5E', '#22D3EE', '#FBBF24', '#8B5CF6', '#10B981'] },
@@ -468,9 +644,9 @@ const FX = {
   christmas: { mode: 'fall', shape: 'dot', colors: ['#9DB8E0', '#B9CBE8'], dark: ['#E2E8F0', '#CBD5E1'] },
 };
 
-/** One light canvas behind the cover. Paused while hidden, never built for reduced motion. */
+/** One light canvas behind the hero. Paused while hidden, never built for reduced motion. */
 function seasonFx(id) {
-  const cover = document.querySelector('.cover');
+  const cover = document.querySelector('.gx-hero');
   const spec = FX[id];
   if (!cover || !spec || reducedMotion()) return null;
   const canvas = document.createElement('canvas');
@@ -661,22 +837,20 @@ function seasonFx(id) {
   };
 }
 
-/** The chip in the masthead strip, the seasonal icons and the particles. */
+/** The chip in the header and the particles. */
 function seasonUi() {
   const api = window.GraphemelySeasons;
   const state = api && api.state;
   if (!state || !state.id) return;
-  const icons = SEASON_ICONS[state.id] || [];
-  const href = (name) => `assets/seasons/icons.svg#s-${state.id}-${name}`;
-  for (const holder of document.querySelectorAll('.season-icons')) {
-    holder.innerHTML = icons.map((name) => `<svg class="icon" aria-hidden="true"><use href="${href(name)}"/></svg>`).join('');
-  }
+  const brazil = /^pt-br$/i.test(document.documentElement.lang || '');
+  const names = T.season.names;
+  const name = state.id === 'junina' && brazil ? names.junina_br : names[state.id];
   const fx = seasonFx(state.id);
-  const chip = document.querySelector('.season-chip');
+  const chip = document.querySelector('.gx-season');
   const sync = () => {
     if (chip) {
       chip.setAttribute('aria-pressed', String(state.on));
-      chip.title = `${state.on ? 'Turn off' : 'Turn on'} the ${state.name} theme`;
+      chip.title = fmt(state.on ? T.season.turnOff : T.season.turnOn, { name });
     }
     if (fx) {
       if (state.on) fx.start();
@@ -684,8 +858,7 @@ function seasonUi() {
     }
   };
   if (chip) {
-    chip.querySelector('.season-chip-name').textContent = `${state.name} mode`;
-    chip.querySelector('use')?.setAttribute('href', href(icons[0]));
+    chip.querySelector('.gx-season-name').textContent = fmt(T.season.chip, { name });
     chip.hidden = false;
     chip.addEventListener('click', () => {
       api.set(!state.on);
@@ -695,19 +868,19 @@ function seasonUi() {
   sync();
 }
 
-/* Start ------------------------------------------------------------------ */
+/* Start -------------------------------------------------------------------- */
 
-// Last, so every helper above is initialized before the first render.
+wirePage();
 seasonUi();
-const V = window.V;
 
-if (V) {
-  Object.assign(V.config.globals, searchGlobals());
-  if (document.getElementById('playground')) {
-    // graphemely.js is a copy of dist/index.js and lint.js bundles the real
-    // ESLint rules (run `npm run docs:build`).
-    const [lib, linter] = await Promise.all([import('./graphemely.js'), import('./lint.js')]);
-    Object.assign(V.config.globals, peekGlobals(lib), labGlobals(lib), lintGlobals(linter));
+if (V && T) {
+  defineSmall();
+  if (document.querySelector('[v-component="gx-table"]')) defineTable();
+  if (document.querySelector('[v-component="gx-lab"]')) defineLab();
+  if (document.querySelector('[v-component="gx-lint"]')) {
+    // lint.js bundles acorn and the real ESLint rules (run `npm run docs:build`).
+    const linter = await import('./lint.js');
+    defineLint(linter);
   }
   V.start();
 }

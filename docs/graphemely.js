@@ -1,5 +1,5 @@
-// graphemely 1.1.0, MIT license, https://github.com/kwy404/graphemely
-// Copied from dist/index.js by scripts/copy-docs.mjs, do not edit by hand.
+// graphemely 1.2.0, MIT license, https://github.com/kwy404/graphemely
+// Copied from dist/index.js by scripts/build-docs.mjs, do not edit by hand.
 // src/fallback.ts
 function unicodeRegex(source, approximation) {
   try {
@@ -184,6 +184,7 @@ function keepTail(list, room, wordBoundary) {
   return kept;
 }
 function truncate(str, maxLength, options = {}) {
+  assertString(str, "str");
   if (!(maxLength >= 0)) {
     throw new RangeError(`graphemely: maxLength must be a non negative number, got ${maxLength}`);
   }
@@ -203,6 +204,40 @@ function truncate(str, maxLength, options = {}) {
     return head + ellipsis + keepTail(list, room - headRoom, wordBoundary).join("");
   }
   return keepHead(list, room, wordBoundary).join("") + ellipsis;
+}
+function utf8Length(str) {
+  let bytes = 0;
+  for (let i = 0; i < str.length; i++) {
+    const code = str.charCodeAt(i);
+    if (code < 128) bytes += 1;
+    else if (code < 2048) bytes += 2;
+    else if (code >= 55296 && code <= 56319 && isLowSurrogate(str.charCodeAt(i + 1))) {
+      bytes += 4;
+      i++;
+    } else bytes += 3;
+  }
+  return bytes;
+}
+function truncateBytes(str, maxBytes, options = {}) {
+  assertString(str, "str");
+  if (!(maxBytes >= 0)) {
+    throw new RangeError(`graphemely: maxBytes must be a non negative number, got ${maxBytes}`);
+  }
+  const { ellipsis = DEFAULT_ELLIPSIS } = options;
+  assertString(ellipsis, "ellipsis");
+  const max = Math.floor(maxBytes);
+  if (str.length * 3 <= max || utf8Length(str) <= max) return str;
+  const tail = utf8Length(ellipsis);
+  const room = tail >= max ? max : max - tail;
+  let used = 0;
+  let kept = "";
+  for (const g of graphemes(str)) {
+    const size = utf8Length(g);
+    if (used + size > room) break;
+    used += size;
+    kept += g;
+  }
+  return tail >= max ? kept : kept + ellipsis;
 }
 function reverse(str) {
   return graphemes(str).reverse().join("");
@@ -309,5 +344,6 @@ export {
   splitAt,
   toWellFormed,
   truncate,
+  truncateBytes,
   wrap
 };

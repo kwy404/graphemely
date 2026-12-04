@@ -1,28 +1,223 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kwy404.github.io/graphemely/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/pt/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/es/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/ja/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/"/>
   </url>
   <url>
     <loc>https://kwy404.github.io/graphemely/truncate-string-with-emoji.html</loc>
-    <lastmod>2026-10-15</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/pt/truncate-string-with-emoji.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/es/truncate-string-with-emoji.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/ja/truncate-string-with-emoji.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/truncate-string-with-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/truncate-string-with-emoji.html"/>
   </url>
   <url>
     <loc>https://kwy404.github.io/graphemely/string-length-emoji.html</loc>
-    <lastmod>2026-10-15</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/string-length-emoji.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/pt/string-length-emoji.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/string-length-emoji.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/es/string-length-emoji.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/string-length-emoji.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/ja/string-length-emoji.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/string-length-emoji.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/string-length-emoji.html"/>
   </url>
   <url>
     <loc>https://kwy404.github.io/graphemely/split-string-into-characters.html</loc>
-    <lastmod>2026-10-15</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/split-string-into-characters.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/pt/split-string-into-characters.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/split-string-into-characters.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/es/split-string-into-characters.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/split-string-into-characters.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/ja/split-string-into-characters.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/split-string-into-characters.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/split-string-into-characters.html"/>
   </url>
   <url>
     <loc>https://kwy404.github.io/graphemely/lone-surrogates.html</loc>
-    <lastmod>2026-10-15</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/lone-surrogates.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/pt/lone-surrogates.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/lone-surrogates.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/es/lone-surrogates.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/lone-surrogates.html"/>
+  </url>
+  <url>
+    <loc>https://kwy404.github.io/graphemely/ja/lone-surrogates.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kwy404.github.io/graphemely/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/graphemely/pt/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kwy404.github.io/graphemely/es/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kwy404.github.io/graphemely/ja/lone-surrogates.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/graphemely/lone-surrogates.html"/>
   </url>
 </urlset>
