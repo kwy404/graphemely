@@ -357,8 +357,9 @@ function utf8Length(str: string): number {
  *
  * @example
  * ```ts
+ * const family = '\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}'; // man, woman and girl
  * truncateBytes('Hello world', 8);                         // 'Hello…' (5 + 3 bytes)
- * truncateBytes('Hi 👨‍👩‍👧', 10); // 'Hi …', the family alone is 18 bytes
+ * truncateBytes('Hi ' + family, 10);             // 'Hi …', the family alone is 18 bytes
  * truncateBytes('café au lait', 7, { ellipsis: '...' }); // 'caf...'
  * ```
  */
